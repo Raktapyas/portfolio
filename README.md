@@ -40,4 +40,4 @@ python3 -m http.server 4173
 
 Then open <http://localhost:4173/>.
 
-Deployed at <https://raktapyas.github.io/portfilo>.
+Deployed at <https://raktapyas.github.io/portfolio>.
