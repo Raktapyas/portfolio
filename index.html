@@ -1,632 +1,80 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="crimson">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
 <title>RAKTAPYAS — Basudev Dhakal · Full-stack &amp; Backend Developer</title>
 <meta name="description" content="Basudev Dhakal (RAKTAPYAS) — full-stack and backend developer. Laravel, Filament, Docker, MySQL/PostgreSQL. Ten deployed production systems.">
-<meta name="theme-color" content="#e01e37">
+<meta name="theme-color" content="#13141c" id="themeColor">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect width='16' height='16' fill='%2313141c'/><path fill='%23e01e37' d='M1 1h5v5H1zM10 1h5v5h-5zM6 6h4v4H6zM1 10h5v5H1zM10 10h5v5h-5z'/></svg>">
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('no-transitions');
+  try {
+    var saved = localStorage.getItem('raktapyas-theme');
+    var allowed = ['crimson', 'tokyo-night', 'gruvbox', 'catppuccin'];
+    if (allowed.indexOf(saved) !== -1) root.dataset.theme = saved;
+  } catch (error) {}
+  window.addEventListener('load', function () {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        root.classList.remove('no-transitions');
+      });
+    });
+  });
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet">
-<style>
-/* ============================================================
-   RAKTAPYAS — pixel-terminal portfolio
-   Dark surfaces, sharp borders, pixel wordmark, crimson brand.
-   ============================================================ */
-:root{
-  --bg-deep:#13141c;
-  --bg:#1a1b26;
-  --surface:#1f2230;
-  --surface-2:#24283b;
-  --border-subtle:#2a2e44;
-  --border-strong:#414868;
-  --text:#d7d9e6;
-  --text-secondary:#a9b1d6;
-  --text-muted:#7f87a8;
-  --brand:#e01e37;
-  --brand-bright:#ff3b5c;
-  --brand-soft:rgba(224,30,55,.12);
-  --brand-ink:#0c0e10;
-  --selection:#3a2028;
-  --font-sans:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
-  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --nav-h:3.5rem;
-  --measure:44rem;
-  --wide:72rem;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{
-  background:var(--bg);
-  scroll-behavior:smooth;
-  scroll-padding-top:calc(var(--nav-h) + 1rem);
-  -webkit-text-size-adjust:100%;
-}
-body{
-  margin:0;
-  background:transparent;
-  color:var(--text);
-  font-family:var(--font-sans);
-  font-size:1rem;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-  overflow-x:clip;
-}
-#pixelField{
-  position:fixed;
-  inset:0;
-  z-index:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
-}
-main,.site-footer{position:relative;z-index:1}
-::selection{background:var(--selection);color:#fff}
-::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-track{background:var(--bg-deep)}
-::-webkit-scrollbar-thumb{background:#3a3f58;border:2px solid var(--bg-deep)}
-::-webkit-scrollbar-thumb:hover{background:var(--brand)}
-:focus-visible{outline:2px solid var(--brand-bright);outline-offset:2px}
-a{color:var(--brand-bright)}
-img{max-width:100%}
-
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-
-.skip-link{
-  position:fixed;top:-4rem;left:1rem;z-index:100;
-  background:var(--brand);color:var(--brand-ink);
-  padding:.6rem .9rem;font-family:var(--font-mono);font-size:.75rem;
-  text-decoration:none;transition:top .15s ease;
-}
-.skip-link:focus{top:1rem}
-
-/* ============ HEADER ============ */
-.site-header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(26,27,38,.84);
-  border-bottom:1px solid var(--border-subtle);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-}
-.nav-wrap{
-  max-width:var(--wide);margin:0 auto;height:var(--nav-h);
-  display:flex;align-items:center;gap:1.25rem;
-  padding:0 1.5rem;
-}
-.brand{
-  display:flex;align-items:center;gap:.6rem;
-  color:var(--text);text-decoration:none;flex-shrink:0;
-}
-.brand-mark{width:22px;height:22px;color:var(--brand);flex-shrink:0}
-.brand-name{
-  font-family:var(--font-mono);font-size:.8rem;font-weight:700;
-  letter-spacing:.1em;white-space:nowrap;
-}
-.nav-links{display:flex;align-items:center;gap:1.35rem;margin-left:.5rem}
-.nav-links a{
-  color:var(--text-secondary);text-decoration:none;font-size:.8125rem;
-  transition:color .15s ease;
-}
-.nav-links a:hover{color:var(--text)}
-.nav-actions{margin-left:auto;display:flex;align-items:center;gap:.4rem}
-.icon-link{
-  width:2.1rem;height:2.1rem;
-  display:inline-flex;align-items:center;justify-content:center;
-  border:1px solid transparent;color:var(--text-secondary);
-  text-decoration:none;transition:color .15s,border-color .15s,background .15s;
-}
-.icon-link:hover{color:var(--brand-bright);border-color:var(--border-subtle);background:var(--brand-soft)}
-.icon-link svg{width:1rem;height:1rem;fill:currentColor}
-.icon-link svg.stroke{fill:none;stroke:currentColor}
-.menu-btn{
-  display:none;width:2.25rem;height:2.25rem;
-  align-items:center;justify-content:center;
-  border:1px solid var(--border-subtle);background:transparent;
-  color:var(--text);cursor:pointer;margin-left:auto;
-}
-.menu-btn:hover{border-color:var(--brand);color:var(--brand-bright)}
-.menu-btn svg{width:1.1rem;height:1.1rem}
-.mobile-menu{
-  display:none;border-top:1px solid var(--border-subtle);
-  background:var(--bg);
-}
-.mobile-menu.open{display:block}
-.mobile-menu a{
-  display:block;padding:.9rem 1.5rem;
-  border-bottom:1px solid var(--border-subtle);
-  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--text-secondary);text-decoration:none;
-}
-.mobile-menu a:hover{color:var(--brand-bright);background:var(--brand-soft)}
-
-/* ============ BUTTONS ============ */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
-  padding:.65rem 1.05rem;
-  border:1px solid var(--border-strong);
-  background:transparent;
-  color:var(--text);
-  font-family:var(--font-mono);
-  font-size:.7rem;font-weight:600;
-  letter-spacing:.05em;text-transform:uppercase;
-  text-decoration:none;cursor:pointer;
-  transition:background .15s,border-color .15s,color .15s;
-}
-.btn:hover{border-color:var(--brand);color:var(--brand-bright);background:var(--brand-soft)}
-.btn-brand{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
-.btn-brand:hover{background:var(--brand-bright);border-color:var(--brand-bright);color:var(--brand-ink)}
-.btn-sm{padding:.45rem .75rem;font-size:.65rem}
-.btn svg{width:.9rem;height:.9rem;flex-shrink:0}
-.btn svg.fill{fill:currentColor}
-
-/* ============ HERO ============ */
-.hero{
-  position:relative;
-  max-width:var(--wide);margin:0 auto;
-  min-height:calc(100svh - var(--nav-h));
-  padding:5rem 1.5rem 6rem;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;
-}
-.hero-badge{
-  display:inline-flex;align-items:center;gap:.55rem;
-  padding:.38rem .7rem;
-  border:1px solid var(--border-strong);
-  background:rgba(31,34,48,.72);
-  font-family:var(--font-mono);font-size:.68rem;
-  color:var(--text-secondary);text-decoration:none;
-  transition:border-color .15s,color .15s,background .15s;
-  animation:fadeUp .6s both;
-}
-.hero-badge:hover{border-color:var(--brand);color:var(--text);background:var(--brand-soft)}
-.hero-badge b{color:var(--brand-bright);font-weight:600}
-.hero-badge span{color:var(--brand-bright)}
-.hero-art-wrap{
-  position:relative;width:100%;
-  margin:2.75rem 0 2rem;padding:1rem 0 1.75rem;
-  display:flex;justify-content:center;overflow:hidden;
-  animation:fadeUp .7s .08s both;
-}
-.hero-art-wrap::after{
-  content:'';position:absolute;left:0;right:0;bottom:0;height:24%;
-  background:linear-gradient(transparent,var(--bg));
-  pointer-events:none;
-}
-.hero-art{
-  display:inline-block;
-  font-family:var(--font-mono);
-  font-size:clamp(5px,1.55vw,20px);
-  line-height:1.05;white-space:pre;text-align:left;
-  filter:drop-shadow(0 0 30px rgba(224,30,55,.22));
-}
-.hero h1{
-  margin:0;max-width:48rem;
-  font-size:clamp(1.5rem,3.2vw,2.35rem);
-  font-weight:600;line-height:1.2;letter-spacing:-.035em;
-  color:var(--text);animation:fadeUp .7s .16s both;
-}
-.hero h1 em{font-style:normal;color:var(--brand-bright)}
-.hero-sub{
-  max-width:34rem;margin:1.05rem 0 0;
-  color:var(--text-secondary);font-size:1rem;line-height:1.65;
-  animation:fadeUp .7s .24s both;
-}
-.hero-actions{
-  display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;
-  margin-top:2rem;animation:fadeUp .7s .32s both;
-}
-.hero-meta{
-  margin-top:2.75rem;
-  font-family:var(--font-mono);font-size:.64rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--text-muted);
-  animation:fadeUp .7s .4s both;
-}
-/* ==CSS-PART-2== */
-
-/* ============ SECTIONS ============ */
-.section{
-  max-width:var(--wide);margin:0 auto;
-  padding:4.5rem 1.5rem;
-  border-top:1px solid var(--border-subtle);
-}
-.section-head{margin-bottom:2rem}
-.eyebrow{
-  display:block;margin-bottom:.55rem;
-  font-family:var(--font-mono);font-size:.68rem;
-  letter-spacing:.16em;text-transform:uppercase;color:var(--brand-bright);
-}
-.section h2{
-  margin:0;font-size:clamp(1.4rem,2.5vw,2rem);
-  font-weight:600;line-height:1.15;letter-spacing:-.03em;color:var(--text);
-}
-.section-lede{max-width:var(--measure);margin:0 0 1.75rem;color:var(--text-secondary)}
-.section-lede a{color:var(--brand-bright);text-decoration:none}
-.section-lede a:hover{text-decoration:underline;text-underline-offset:3px}
-
-/* ============ FEATURES ============ */
-.feature-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));
-  gap:1rem;
-}
-.feature{
-  position:relative;padding:1.5rem;
-  border:1px solid var(--border-subtle);
-  background:var(--surface);
-  transition:border-color .15s,background .15s;
-}
-.feature:hover{border-color:var(--border-strong);background:var(--surface-2)}
-.feature::before{
-  content:'';position:absolute;top:0;left:0;
-  width:8px;height:8px;background:var(--brand);
-}
-.feature-icon{
-  width:2rem;height:2rem;display:block;margin-bottom:1.25rem;
-  color:var(--brand);
-}
-.feature h3{margin:0 0 .5rem;font-size:1rem;font-weight:600;letter-spacing:-.01em}
-.feature p{margin:0;font-size:.875rem;line-height:1.6;color:var(--text-secondary)}
-
-.status{
-  display:flex;align-items:flex-start;gap:.75rem;
-  margin-top:1.5rem;padding:1rem 1.25rem;
-  border:1px solid var(--border-subtle);background:var(--surface);
-}
-.status-dot{
-  width:.5rem;height:.5rem;margin-top:.4rem;flex-shrink:0;
-  background:var(--brand-bright);box-shadow:0 0 10px var(--brand);
-  animation:pulse 2s ease-in-out infinite;
-}
-.status p{margin:0;font-size:.85rem;color:var(--text-secondary)}
-.status a{color:var(--brand-bright);text-decoration:none}
-.status a:hover{text-decoration:underline;text-underline-offset:3px}
-
-/* ============ SKILLS ============ */
-.skills-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));
-  gap:1.5rem 2.5rem;
-}
-.skill{min-width:0}
-.skill__top{
-  display:flex;align-items:baseline;justify-content:space-between;
-  gap:1rem;margin-bottom:.5rem;
-}
-.skill__name{font-size:.85rem;color:var(--text)}
-.skill__pct{font-family:var(--font-mono);font-size:.7rem;color:var(--brand-bright)}
-.meter{display:flex;gap:2px;height:.5rem}
-.meter i{flex:1;background:var(--surface-2)}
-.meter i.f{background:var(--brand);box-shadow:0 0 8px rgba(224,30,55,.35)}
-
-/* ============ WORK ============ */
-.work-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr));
-  gap:1rem;
-}
-.card{
-  position:relative;display:flex;flex-direction:column;gap:.6rem;
-  padding:1.35rem;
-  border:1px solid var(--border-subtle);
-  background:var(--surface);
-  transition:border-color .15s,background .15s,box-shadow .15s;
-}
-.card:hover{
-  border-color:var(--brand);background:var(--surface-2);
-  box-shadow:inset 0 0 0 1px var(--brand);
-}
-.card::after{
-  content:'';position:absolute;right:0;bottom:0;
-  width:0;height:0;background:var(--brand);transition:width .15s,height .15s;
-}
-.card:hover::after{width:8px;height:8px}
-.card__top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.card__idx{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;color:var(--text-muted)}
-.card__live{
-  display:inline-flex;align-items:center;gap:.35rem;
-  font-family:var(--font-mono);font-size:.58rem;letter-spacing:.1em;
-  color:var(--brand-bright);
-}
-.card__live i{
-  width:.35rem;height:.35rem;background:var(--brand-bright);
-  box-shadow:0 0 8px var(--brand);animation:pulse 2s ease-in-out infinite;
-}
-.card__title{margin:.2rem 0 0;font-size:1.05rem;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--text)}
-.card__tag{
-  align-self:flex-start;
-  font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--brand-bright);
-  border:1px solid rgba(224,30,55,.35);padding:.15rem .4rem;
-}
-.card__desc{flex:1;margin:.25rem 0;font-size:.85rem;line-height:1.55;color:var(--text-secondary)}
-.card__link{
-  display:inline-flex;align-items:center;gap:.35rem;align-self:flex-start;
-  margin-top:.35rem;font-family:var(--font-mono);font-size:.7rem;
-  color:var(--brand-bright);text-decoration:none;
-}
-.card__link:hover{text-decoration:underline;text-underline-offset:3px}
-
-/* ============ TERMINAL ============ */
-.terminal{border:1px solid var(--border-strong);background:var(--bg-deep)}
-.terminal__bar{
-  display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;
-  padding:.6rem .75rem;border-bottom:1px solid var(--border-subtle);
-  background:var(--surface);
-}
-.fx-btn{
-  font-family:var(--font-mono);font-size:.65rem;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--text-secondary);
-  background:transparent;border:1px solid var(--border-subtle);
-  padding:.35rem .65rem;cursor:pointer;
-  transition:color .15s,border-color .15s,background .15s;
-}
-.fx-btn:hover{color:var(--text);border-color:var(--border-strong)}
-.fx-btn.active{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
-.fx-btn--ghost{margin-left:auto}
-.terminal__screen{
-  display:flex;justify-content:center;
-  padding:2rem 1rem;overflow-x:auto;
-  background:
-    radial-gradient(600px 240px at 50% 0,rgba(224,30,55,.08),transparent 70%),
-    var(--bg-deep);
-}
-.terminal__meta{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:1rem;flex-wrap:wrap;
-  padding:.6rem .75rem;border-top:1px solid var(--border-subtle);
-  font-family:var(--font-mono);font-size:.6rem;line-height:1.5;
-  color:var(--text-muted);
-}
-.terminal__meta b{color:var(--brand-bright);font-weight:500}
-.terminal__meta #fxDesc{max-width:34rem}
-.fx-screen{
-  display:inline-block;font-family:var(--font-mono);
-  font-size:clamp(4px,1.1vw,12px);line-height:1.1;
-  white-space:pre;text-align:left;
-}
-.fx-row{white-space:pre;height:1.1em}
-.fx-cell{display:inline-block;width:.6em;text-align:center}
-
-/* ASCII canvas — Section 04 / Terminal */
-.terminal__screen{min-height:clamp(10rem,22vw,16rem)}
-.terminal__screen.is-ascii{display:block;padding:0;overflow:hidden}
-.terminal__screen.is-ascii .fx-screen{display:none}
-.terminal__screen.is-ascii .terminal__screen--ascii{display:block}
-.terminal__screen--ascii{
-  position:relative;
-  display:none;
-  min-height:clamp(10rem,22vw,16rem);
-  padding:0;
-  overflow:hidden;
-  contain:layout paint;
-}
-.ascii-canvas{
-  position:absolute;
-  inset:0;
-  display:block;
-  width:100%;
-  height:100%;
-  z-index:0;
-  cursor:crosshair;
-  touch-action:pan-y;
-  contain:layout paint;
-  filter:drop-shadow(0 0 18px rgba(224,30,55,.28));
-}
-
-/* Optional full-bleed background variant:
-   .ascii-host{position:relative;isolation:isolate}
-   .ascii-backdrop{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;opacity:.45;contain:layout paint}
-   .ascii-host > :not(.ascii-backdrop){position:relative;z-index:1} */
-
-/* ============ TIMELINE ============ */
-.timeline{border-left:1px solid var(--border-subtle);padding-left:1.75rem}
-.timeline__item{position:relative;padding-bottom:2rem}
-.timeline__item:last-child{padding-bottom:0}
-.timeline__item::before{
-  content:'';position:absolute;left:calc(-1.75rem - 4px);top:.55rem;
-  width:7px;height:7px;background:var(--brand);
-  box-shadow:0 0 10px rgba(224,30,55,.5);
-}
-.timeline__head{
-  display:flex;align-items:baseline;justify-content:space-between;
-  gap:1rem;flex-wrap:wrap;
-}
-.timeline__title{margin:0;font-size:1rem;font-weight:600;letter-spacing:-.01em}
-.timeline__time{
-  font-family:var(--font-mono);font-size:.68rem;
-  letter-spacing:.04em;color:var(--brand-bright);white-space:nowrap;
-}
-.timeline ul{margin:.6rem 0 0;padding-left:1.1rem}
-.timeline li{margin:.3rem 0;font-size:.85rem;line-height:1.55;color:var(--text-secondary)}
-.timeline p{margin:.45rem 0 0;font-size:.85rem;color:var(--text-secondary)}
-
-/* ============ CONTACT ============ */
-.contact-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));
-  gap:1rem;margin-bottom:1.5rem;
-}
-.qr-card{
-  padding:1.5rem;border:1px solid var(--border-subtle);
-  background:var(--surface);text-align:center;cursor:pointer;
-  transition:border-color .15s,background .15s;
-}
-.qr-card:hover{border-color:var(--brand);background:var(--surface-2)}
-.qr-card__label{
-  display:block;margin-bottom:1rem;
-  font-family:var(--font-mono);font-size:.65rem;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--brand-bright);
-}
-.qr-card__imgwrap{position:relative;display:inline-block}
-.qr-card img{
-  display:block;width:9rem;height:9rem;
-  image-rendering:pixelated;background:#e9e2da;
-  border:.25rem solid #e9e2da;
-  filter:blur(.55rem) grayscale(1) contrast(1.3);
-  transition:filter .6s steps(9);
-}
-.qr-card.open img{filter:none}
-.qr-card__lock{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  font-family:var(--font-mono);font-size:.58rem;letter-spacing:.06em;
-  white-space:nowrap;color:var(--brand-bright);
-  background:rgba(19,20,28,.88);
-  border:1px solid rgba(224,30,55,.45);
-  padding:.3rem .45rem;pointer-events:none;
-  transition:opacity .3s;
-}
-.qr-card.open .qr-card__lock{opacity:0}
-.qr-card__hint{
-  display:block;margin-top:.75rem;
-  font-family:var(--font-mono);font-size:.62rem;color:var(--text-muted);
-}
-.contact-panel{
-  padding:1.5rem;border:1px solid var(--border-subtle);
-  background:var(--surface);display:flex;flex-direction:column;gap:.9rem;
-}
-.contact-row{
-  display:flex;align-items:baseline;justify-content:space-between;
-  gap:1rem;padding-bottom:.9rem;
-  border-bottom:1px solid var(--border-subtle);
-}
-.contact-row:last-of-type{border-bottom:0;padding-bottom:0}
-.contact-row dt{
-  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--brand-bright);
-}
-.contact-row dd{margin:0;font-size:.85rem;color:var(--text-secondary);text-align:right}
-.contact-row dd a{color:var(--text);text-decoration:none}
-.contact-row dd a:hover{color:var(--brand-bright);text-decoration:underline;text-underline-offset:3px}
-.contact-actions{display:flex;flex-wrap:wrap;gap:.75rem}
-
-/* ============ DOSSIER ============ */
-.dossier{border:1px solid var(--border-subtle);background:var(--surface)}
-.dossier summary{
-  display:flex;align-items:center;gap:.6rem;
-  padding:1rem 1.25rem;cursor:pointer;list-style:none;
-  font-family:var(--font-mono);font-size:.75rem;letter-spacing:.04em;
-  color:var(--brand-bright);
-}
-.dossier summary::-webkit-details-marker{display:none}
-.dossier summary::before{content:'+';font-family:var(--font-mono);font-weight:600}
-.dossier[open] summary::before{content:'−'}
-.dossier summary:hover{background:var(--brand-soft)}
-.dossier__body{border-top:1px solid var(--border-subtle);padding:.5rem 1.25rem 1rem}
-.kv{
-  display:grid;grid-template-columns:9rem 1fr;gap:.4rem 1rem;
-  margin:0;padding:.75rem 0;border-bottom:1px solid var(--border-subtle);
-}
-.kv:last-child{border-bottom:0}
-.kv dt{
-  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--brand-bright);padding-top:.15rem;
-}
-.kv dd{margin:0;font-size:.85rem;line-height:1.6;color:var(--text-secondary)}
-.kv dd a{color:var(--text);text-decoration:none}
-.kv dd a:hover{color:var(--brand-bright);text-decoration:underline;text-underline-offset:3px}
-
-/* ============ FOOTER ============ */
-.site-footer{border-top:1px solid var(--border-subtle);background:var(--bg-deep)}
-.footer-inner{
-  max-width:var(--wide);margin:0 auto;padding:2.5rem 1.5rem;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:1.5rem;flex-wrap:wrap;
-}
-.footer-brand{
-  display:flex;align-items:center;gap:.6rem;
-  font-family:var(--font-mono);font-size:.75rem;letter-spacing:.08em;
-  color:var(--text);text-decoration:none;
-}
-.footer-brand .brand-mark{width:18px;height:18px}
-.footer-links{display:flex;flex-wrap:wrap;gap:1.25rem}
-.footer-links a{
-  font-size:.75rem;color:var(--text-secondary);text-decoration:none;
-  transition:color .15s;
-}
-.footer-links a:hover{color:var(--brand-bright)}
-.footer-note{
-  width:100%;margin-top:1.75rem;padding-top:1.25rem;
-  border-top:1px solid var(--border-subtle);
-  display:flex;align-items:center;justify-content:space-between;
-  gap:1rem;flex-wrap:wrap;
-  font-family:var(--font-mono);font-size:.62rem;color:var(--text-muted);
-}
-.footer-note span{display:inline-flex;align-items:center;gap:.45rem}
-.footer-note i{
-  width:.4rem;height:.4rem;background:var(--brand);
-  box-shadow:0 0 8px var(--brand);animation:pulse 2s ease-in-out infinite;
-}
-
-/* ============ RESPONSIVE ============ */
-@media(max-width:860px){
-  .nav-links{display:none}
-  .nav-actions .icon-link{display:none}
-  .nav-actions .btn{display:none}
-  .menu-btn{display:inline-flex}
-  .nav-wrap{padding:0 1rem}
-  .hero{padding:3.5rem 1rem 4.5rem}
-  .hero h1 br{display:none}
-  .hero-art{font-size:clamp(4px,1.8vw,13px)}
-  .section{padding:3.5rem 1rem}
-  .kv{grid-template-columns:1fr;gap:.15rem;padding:.7rem 0}
-  .kv dt{padding-top:0}
-  .footer-inner{padding:2rem 1rem}
-}
-@media(max-width:480px){
-  .hero-meta{font-size:.58rem;letter-spacing:.1em}
-  .hero-actions{width:100%;flex-direction:column}
-  .hero-actions .btn{width:100%}
-  .terminal__meta{font-size:.55rem}
-  .fx-screen{font-size:5px}
-  .contact-row{flex-direction:column;gap:.2rem}
-  .contact-row dd{text-align:left}
-  .footer-note{font-size:.56rem}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{
-    animation-duration:.001ms!important;
-    animation-iteration-count:1!important;
-    transition-duration:.001ms!important;
-  }
-}
-</style>
+<link rel="stylesheet" href="./themes.css">
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<canvas id="pixelField" aria-hidden="true"></canvas>
 <a class="skip-link" href="#main">Skip to content</a>
+<canvas id="pixelField" aria-hidden="true"></canvas>
 
-<header class="site-header">
-  <div class="nav-wrap">
+<header class="site-header" id="siteHeader">
+  <div class="nav-inner">
     <a class="brand" href="#top" aria-label="RAKTAPYAS home">
       <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
         <path fill="currentColor" d="M1 1h5v5H1zM10 1h5v5h-5zM6 6h4v4H6zM1 10h5v5H1zM10 10h5v5h-5z"/>
       </svg>
       <span class="brand-name">RAKTAPYAS</span>
     </a>
+
     <nav class="nav-links" aria-label="Primary">
       <a href="#about">About</a>
       <a href="#work">Work</a>
-      <a href="#skills">Skills</a>
+      <a href="#stack">Stack</a>
+      <a href="#themes">Themes</a>
       <a href="#contact">Contact</a>
     </nav>
+
     <div class="nav-actions">
-      <a class="icon-link" href="https://github.com/Raktapyas/portfilo" target="_blank" rel="noopener" aria-label="GitHub">
+      <div class="theme-switcher" id="themeSwitcher" role="radiogroup" aria-label="Color theme">
+        <button class="theme-swatch" type="button" data-theme-option="crimson" role="radio" aria-checked="true" aria-label="Dark crimson theme" title="Dark crimson" style="--swatch:#e01e37"><span></span></button>
+        <button class="theme-swatch" type="button" data-theme-option="tokyo-night" role="radio" aria-checked="false" aria-label="Tokyo Night theme" title="Tokyo Night" style="--swatch:#9ece6a"><span></span></button>
+        <button class="theme-swatch" type="button" data-theme-option="gruvbox" role="radio" aria-checked="false" aria-label="Gruvbox theme" title="Gruvbox" style="--swatch:#7daea3"><span></span></button>
+        <button class="theme-swatch" type="button" data-theme-option="catppuccin" role="radio" aria-checked="false" aria-label="Catppuccin theme" title="Catppuccin" style="--swatch:#89b4fa"><span></span></button>
+      </div>
+      <a class="icon-link nav-cta" href="https://github.com/Raktapyas/portfilo" target="_blank" rel="noopener" aria-label="GitHub">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
-      <a class="icon-link" href="mailto:raktapyas@gmail.com" aria-label="Email">
-        <svg class="stroke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 7 9 6 9-6"/></svg>
-      </a>
-      <a class="btn btn-brand btn-sm" href="#contact">Hire me</a>
+      <a class="btn btn-sm nav-cta" href="#contact">Hire me</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
     </div>
-    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
   </div>
+
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
     <a href="#about">About</a>
     <a href="#work">Work</a>
-    <a href="#skills">Skills</a>
+    <a href="#stack">Stack</a>
+    <a href="#themes">Themes</a>
     <a href="#contact">Contact</a>
     <a href="#resume">Dossier</a>
     <a href="https://github.com/Raktapyas/portfilo" target="_blank" rel="noopener">GitHub ↗</a>
@@ -635,891 +83,317 @@ img{max-width:100%}
 
 <main id="main">
   <section class="hero" id="top">
-    <a class="hero-badge" href="#work"><b>Portfolio 7.0</b> — open to work <span>→</span></a>
-    <div class="hero-art-wrap">
-      <div class="hero-art" id="heroPre" role="img" aria-label="RAKTAPYAS pixel wordmark"></div>
+    <div class="hero-inner">
+      <p class="hero-kicker">BASUDEV DHAKAL · RAKTAPYAS · NEPAL · UTC+5:45</p>
+      <h1>Full-stack &amp; backend developer building systems that <em>stay live</em>.<span class="caret" aria-hidden="true"></span></h1>
+      <p class="hero-sub">Six years forging Laravel cores, Filament consoles, Docker runtimes and database command into production systems.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#work">View artifacts <span aria-hidden="true">→</span></a>
+        <a class="btn" href="#contact">Open a channel</a>
+      </div>
+      <div class="command-box" role="group" aria-label="Command to run">
+        <span class="command-prompt" aria-hidden="true">$</span>
+        <code id="commandText">npx raktapyas</code>
+        <button class="copy-btn" id="copyCommand" type="button" data-copy="npx raktapyas">Copy</button>
+        <span class="sr-only" id="copyStatus" aria-live="polite"></span>
+      </div>
+      <p class="hero-meta">LARAVEL · FILAMENT · DOCKER · MYSQL / POSTGRESQL · VUE.JS</p>
     </div>
-    <h1>Full-stack &amp; backend developer<br> building systems that <em>stay live</em>.</h1>
-    <p class="hero-sub">Six years forging Laravel cores, Filament consoles, Docker runtimes and database command into production systems.</p>
-    <div class="hero-actions">
-      <a class="btn btn-brand" href="#work">
-        <svg class="fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 1 8l7 7 7-7-7-7Zm0 2.8L12.2 8 8 12.2 3.8 8 8 3.8Z"/></svg>
-        View artifacts
-      </a>
-      <a class="btn" href="#contact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg>
-        Open a channel
-      </a>
-    </div>
-    <p class="hero-meta">BASUDEV DHAKAL · RAKTAPYAS · NEPAL</p>
+    <a class="scroll-cue" href="#about">scroll <span aria-hidden="true">↓</span></a>
   </section>
 
   <section class="section" id="about">
-    <div class="section-head">
-      <span class="eyebrow">01 / About</span>
-      <h2>What I do</h2>
-    </div>
-    <div class="feature-grid">
-      <article class="feature">
-        <svg class="feature-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>
-        <h3>Backend architecture</h3>
-        <p>Laravel core, Eloquent modelling, Breeze / Sanctum auth and API design built to survive production traffic.</p>
-      </article>
-      <article class="feature">
-        <svg class="feature-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 2h14v2H1zM1 4h2v10H1zM13 4h2v10h-2zM3 12h10v2H3zM4 6h3v2H4zM9 6h3v2H9z"/></svg>
-        <h3>Admin consoles</h3>
-        <p>Filament (TALL) panels with custom metrics, filters, CRUD and role-aware workflows for high-security back offices.</p>
-      </article>
-      <article class="feature">
-        <svg class="feature-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 2h12v3H2zM2 7h12v3H2zM2 12h12v2H2zM4 3h2v1H4zM4 8h2v1H4zM4 12h2v1H4z"/></svg>
-        <h3>Runtime &amp; infrastructure</h3>
-        <p>Docker and Laravel Sail runtimes, Linux-native workflows and reproducible environments for the whole team.</p>
-      </article>
-      <article class="feature">
-        <svg class="feature-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 1h10v2H3zM2 3h2v2H2zM12 3h2v2h-2zM2 7h2v2H2zM12 7h2v2h-2zM2 11h2v2H2zM12 11h2v2h-2zM3 13h10v2H3z"/></svg>
-        <h3>Data &amp; interfaces</h3>
-        <p>MySQL and PostgreSQL schema isolation, query surgery and optimisation; Vue.js + Tailwind frontends wired to the backend.</p>
-      </article>
-    </div>
-    <div class="status">
-      <span class="status-dot" aria-hidden="true"></span>
-      <p><strong>Open to work.</strong> Web development / IT support roles where six years of backend experience compounds. <a href="#contact">Open a channel →</a></p>
-    </div>
-  </section>
-
-  <section class="section" id="skills">
-    <div class="section-head">
-      <span class="eyebrow">02 / Arsenal</span>
-      <h2>Skills</h2>
-    </div>
-    <p class="section-lede">Scored out of 100, measured in production rather than tutorials.</p>
-    <div class="skills-grid" id="skillsGrid"></div>
-  </section>
-
-  <section class="section" id="work">
-    <div class="section-head">
-      <span class="eyebrow">03 / Selected work</span>
-      <h2>Deployed artifacts</h2>
-    </div>
-    <p class="section-lede">Ten production systems, each one live.</p>
-    <div class="work-grid" id="workGrid"></div>
-  </section>
-
-  <section class="section" id="effects">
-    <div class="section-head">
-      <span class="eyebrow">04 / Terminal</span>
-      <h2>Live rendering</h2>
-    </div>
-    <p class="section-lede">An interactive image-to-ASCII renderer, live in vanilla JavaScript. Move your cursor across the canvas, or switch tabs for four text effects.</p>
-    <div class="terminal">
-      <div class="terminal__bar" role="tablist" aria-label="Terminal render modes">
-        <button class="fx-btn active" type="button" role="tab" aria-selected="true" aria-controls="fxPanel" data-effect="ascii">ASCII</button>
-        <button class="fx-btn" type="button" role="tab" aria-selected="false" aria-controls="fxPanel" data-effect="decrypt">Decrypt</button>
-        <button class="fx-btn" type="button" role="tab" aria-selected="false" aria-controls="fxPanel" data-effect="rain">Rain</button>
-        <button class="fx-btn" type="button" role="tab" aria-selected="false" aria-controls="fxPanel" data-effect="beams">Beams</button>
-        <button class="fx-btn" type="button" role="tab" aria-selected="false" aria-controls="fxPanel" data-effect="waves">Waves</button>
-        <button class="fx-btn fx-btn--ghost" type="button" id="fxReplay">↻ Replay</button>
+    <div class="section-inner">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">01 / About</span>
+        <h2>What I do</h2>
+        <p class="section-lede">Production-first engineering: the database, the admin console, the runtime, and the interface are one system. I build them to stay live.</p>
       </div>
-      <div class="terminal__screen is-ascii" id="fxPanel" role="tabpanel">
-        <div class="fx-screen" id="showroomPre" role="img" aria-label="Live text effect"></div>
-        <div class="terminal__screen--ascii">
-          <canvas id="asciiStage" class="ascii-canvas" data-src="" aria-hidden="true"></canvas>
+
+      <div class="feature-grid">
+        <article class="feature" data-reveal>
+          <svg class="feature-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>
+          <h3>Backend architecture</h3>
+          <p>Laravel core, Eloquent modelling, Breeze / Sanctum auth and API design built to survive production traffic.</p>
+        </article>
+        <article class="feature" data-reveal>
+          <svg class="feature-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 2h14v2H1zM1 4h2v10H1zM13 4h2v10h-2zM3 12h10v2H3zM4 6h3v2H4zM9 6h3v2H9z"/></svg>
+          <h3>Admin consoles</h3>
+          <p>Filament (TALL) panels with custom metrics, filters, CRUD and role-aware workflows for high-security back offices.</p>
+        </article>
+        <article class="feature" data-reveal>
+          <svg class="feature-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 2h12v3H2zM2 7h12v3H2zM2 12h12v2H2zM4 3h2v1H4zM4 8h2v1H4zM4 12h2v1H4z"/></svg>
+          <h3>Runtime &amp; infrastructure</h3>
+          <p>Docker and Laravel Sail runtimes, Linux-native workflows and reproducible environments for the whole team.</p>
+        </article>
+        <article class="feature" data-reveal>
+          <svg class="feature-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 1h10v2H3zM2 3h2v2H2zM12 3h2v2h-2zM2 7h2v2H2zM12 7h2v2h-2zM2 11h2v2H2zM12 11h2v2h-2zM3 13h10v2H3z"/></svg>
+          <h3>Data &amp; interfaces</h3>
+          <p>MySQL and PostgreSQL schema isolation, query surgery and optimisation; Vue.js + Tailwind frontends wired to the backend.</p>
+        </article>
+      </div>
+
+      <div class="status" data-reveal>
+        <span class="status-dot" aria-hidden="true"></span>
+        <p><strong>Open to work.</strong> Web development / IT support roles where six years of backend experience compounds. <a href="#contact">Open a channel →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--deep" id="work">
+    <div class="section-inner">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">02 / Selected work</span>
+        <h2>Deployed artifacts</h2>
+        <p class="section-lede">Ten production systems, each one live. Every card links to the running site.</p>
+      </div>
+      <div class="work-grid" id="workGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="stack">
+    <div class="section-inner">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">03 / Arsenal</span>
+        <h2>Skills</h2>
+        <p class="section-lede">Scored out of 100, measured in production rather than tutorials.</p>
+      </div>
+
+      <div class="stack-grid">
+        <div class="skills-list" id="skillsGrid"></div>
+        <aside class="stack-note" data-reveal>
+          <h3>Core stack</h3>
+          <p>The tools I reach for when a system has to survive real traffic, real data, and real operators.</p>
+          <ul>
+            <li>Laravel + Filament</li>
+            <li>MySQL / PostgreSQL</li>
+            <li>Docker + Laravel Sail</li>
+            <li>Vue.js + Tailwind</li>
+            <li>Linux + Git</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track" id="techMarquee"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--deep" id="numbers">
+    <div class="section-inner">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">04 / Momentum</span>
+        <h2>By the numbers</h2>
+        <p class="section-lede">A simple measure of the work: years in production, systems still live, and the stack that keeps them there.</p>
+      </div>
+      <div class="stats">
+        <div class="stat" data-reveal>
+          <span class="stat__value">6+</span>
+          <span class="stat__label">Years in production</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat__value">10</span>
+          <span class="stat__label">Live systems shipped</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat__value">4</span>
+          <span class="stat__label">Core platforms</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat__value">1</span>
+          <span class="stat__label">Focus: systems that stay live</span>
         </div>
       </div>
-      <div class="terminal__meta">
-        <span id="fxDesc">Density-mapped ASCII with pointer scatter and ambient glitches.</span>
-        <span>engine: <b>vanilla JS</b> · palette: <b>crimson</b> · fps: <b>~30</b></span>
+    </div>
+  </section>
+
+  <section class="section" id="themes">
+    <div class="section-inner">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">05 / Themes</span>
+        <h2>Pick a theme, change everything</h2>
+        <p class="section-lede">The palette recolors the UI, the terminal, and the pixel field. Press <kbd>T</kbd> to cycle.</p>
+      </div>
+      <div class="theme-grid" id="themeGrid" role="radiogroup" aria-label="Color themes"></div>
+    </div>
+  </section>
+
+  <section class="section section--deep" id="effects">
+    <div class="section-inner">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">06 / Terminal</span>
+        <h2>Live rendering</h2>
+        <p class="section-lede">An interactive image-to-ASCII renderer, live in vanilla JavaScript. Move your cursor across the canvas.</p>
+      </div>
+
+      <div class="terminal" data-reveal>
+        <div class="terminal__bar">
+          <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="terminal__title">raktapyas@portfolio: ~/ascii</span>
+        </div>
+        <div class="terminal__screen" id="fxPanel">
+          <canvas id="asciiStage" class="ascii-canvas" data-src="" aria-hidden="true"></canvas>
+        </div>
+        <div class="terminal__meta">
+          <span>density-mapped ASCII · pointer scatter · ambient glitches</span>
+          <span>engine: <b>vanilla JS</b> · palette: <b id="asciiPalette">crimson</b> · fps: <b>~30</b></span>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="section" id="chronicle">
-    <div class="section-head">
-      <span class="eyebrow">05 / Timeline</span>
-      <h2>Chronicle</h2>
-    </div>
-    <div class="timeline">
-      <div class="timeline__item">
-        <div class="timeline__head">
-          <h3 class="timeline__title">Megasoft Pvt. Ltd. — Full-stack / Backend</h3>
-          <time class="timeline__time">2020 → present</time>
-        </div>
-        <ul>
-          <li>Architected and optimised enterprise platforms on Laravel core.</li>
-          <li>High-security back-office consoles with Filament — custom metrics, CRUD filters.</li>
-          <li>Unified team runtimes via Docker &amp; Laravel Sail.</li>
-          <li>Full-lifecycle database command: MySQL &amp; PostgreSQL — schema isolation, query surgery.</li>
-          <li>Modern interfaces with Vue.js + Tailwind CSS; Linux-native workflow.</li>
-        </ul>
+    <div class="section-inner">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">07 / Timeline</span>
+        <h2>Chronicle</h2>
+        <p class="section-lede">The path that shaped the stack.</p>
       </div>
-      <div class="timeline__item">
-        <div class="timeline__head">
-          <h3 class="timeline__title">Triton International College — +2</h3>
-          <time class="timeline__time">2012 → 2014</time>
+
+      <div class="timeline">
+        <div class="timeline__item" data-reveal>
+          <div class="timeline__head">
+            <h3 class="timeline__title">Megasoft Pvt. Ltd. — Full-stack / Backend</h3>
+            <time class="timeline__time">2020 → present</time>
+          </div>
+          <ul>
+            <li>Architected and optimised enterprise platforms on Laravel core.</li>
+            <li>High-security back-office consoles with Filament — custom metrics, CRUD filters.</li>
+            <li>Unified team runtimes via Docker &amp; Laravel Sail.</li>
+            <li>Full-lifecycle database command: MySQL &amp; PostgreSQL — schema isolation, query surgery.</li>
+            <li>Modern interfaces with Vue.js + Tailwind CSS; Linux-native workflow.</li>
+          </ul>
         </div>
-        <p>Higher secondary education.</p>
-      </div>
-      <div class="timeline__item">
-        <div class="timeline__head">
-          <h3 class="timeline__title">Greatwall International School — SLC</h3>
-          <time class="timeline__time">2010 → 2012</time>
+        <div class="timeline__item" data-reveal>
+          <div class="timeline__head">
+            <h3 class="timeline__title">Triton International College — +2</h3>
+            <time class="timeline__time">2012 → 2014</time>
+          </div>
+          <p>Higher secondary education.</p>
         </div>
-        <p>School leaving certificate.</p>
+        <div class="timeline__item" data-reveal>
+          <div class="timeline__head">
+            <h3 class="timeline__title">Greatwall International School — SLC</h3>
+            <time class="timeline__time">2010 → 2012</time>
+          </div>
+          <p>School leaving certificate.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="contact">
-    <div class="section-head">
-      <span class="eyebrow">06 / Contact</span>
-      <h2>Open a channel</h2>
-    </div>
-    <p class="section-lede">The direct number stays private. Scan or click a code to reveal a channel.</p>
-    <div class="contact-grid">
-      <div class="qr-card" role="button" tabindex="0" aria-pressed="false" aria-label="Reveal WhatsApp QR code">
-        <span class="qr-card__label">Channel I · WhatsApp</span>
-        <span class="qr-card__imgwrap">
-          <img src="assets/whatsapp-qr.png" alt="WhatsApp QR code" loading="lazy">
-          <span class="qr-card__lock">HIDDEN · CLICK</span>
-        </span>
-        <small class="qr-card__hint">direct line</small>
+  <section class="section section--deep" id="contact">
+    <div class="section-inner">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">08 / Contact</span>
+        <h2>Open a channel</h2>
+        <p class="section-lede">The direct number stays private. Scan or click a code to reveal a channel.</p>
       </div>
-      <div class="qr-card" role="button" tabindex="0" aria-pressed="false" aria-label="Reveal Discord QR code">
-        <span class="qr-card__label">Channel II · Discord</span>
-        <span class="qr-card__imgwrap">
-          <img src="assets/discord-qr.png" alt="Discord QR code" loading="lazy">
-          <span class="qr-card__lock">HIDDEN · CLICK</span>
-        </span>
-        <small class="qr-card__hint">signal relay</small>
+
+      <div class="contact-grid">
+        <button class="qr-card" type="button" aria-pressed="false" aria-label="Reveal WhatsApp QR code">
+          <span class="qr-card__label">Channel I · WhatsApp</span>
+          <span class="qr-card__imgwrap">
+            <img src="assets/whatsapp-qr.png" alt="WhatsApp QR code" loading="lazy">
+            <span class="qr-card__lock">HIDDEN · CLICK</span>
+          </span>
+          <small class="qr-card__hint">direct line</small>
+        </button>
+        <button class="qr-card" type="button" aria-pressed="false" aria-label="Reveal Discord QR code">
+          <span class="qr-card__label">Channel II · Discord</span>
+          <span class="qr-card__imgwrap">
+            <img src="assets/discord-qr.png" alt="Discord QR code" loading="lazy">
+            <span class="qr-card__lock">HIDDEN · CLICK</span>
+          </span>
+          <small class="qr-card__hint">signal relay</small>
+        </button>
+        <div class="contact-panel">
+          <dl class="contact-row"><dt>Email</dt><dd><a href="mailto:raktapyas@gmail.com">raktapyas@gmail.com</a></dd></dl>
+          <dl class="contact-row"><dt>Location</dt><dd>Nepal · NPT (UTC+5:45)</dd></dl>
+          <dl class="contact-row"><dt>Status</dt><dd>Open to work</dd></dl>
+          <dl class="contact-row"><dt>Focus</dt><dd>Web development / IT support</dd></dl>
+        </div>
       </div>
-      <div class="contact-panel">
-        <dl class="contact-row"><dt>Email</dt><dd><a href="mailto:raktapyas@gmail.com">raktapyas@gmail.com</a></dd></dl>
-        <dl class="contact-row"><dt>Location</dt><dd>Nepal · NPT (UTC+5:45)</dd></dl>
-        <dl class="contact-row"><dt>Status</dt><dd>Open to work</dd></dl>
-        <dl class="contact-row"><dt>Focus</dt><dd>Web development / IT support</dd></dl>
+
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:raktapyas@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/Raktapyas/portfilo" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://raktapyas.github.io/portfilo" target="_blank" rel="noopener">Live site ↗</a>
       </div>
-    </div>
-    <div class="contact-actions">
-      <a class="btn btn-brand" href="mailto:raktapyas@gmail.com">Email me</a>
-      <a class="btn" href="https://github.com/Raktapyas/portfilo" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="btn" href="https://raktapyas.github.io/portfilo" target="_blank" rel="noopener">Live site ↗</a>
     </div>
   </section>
 
   <section class="section" id="resume">
-    <div class="section-head">
-      <span class="eyebrow">07 / Dossier</span>
-      <h2>Full dossier</h2>
-    </div>
-    <p class="section-lede">The complete curriculum vitae, in one collapsible block.</p>
-    <details class="dossier">
-      <summary>Open the dossier — curriculum vitae</summary>
-      <div class="dossier__body">
-        <dl class="kv">
-          <dt>Target</dt>
-          <dd>Web development / IT support roles where six years of backend experience compounds.</dd>
-        </dl>
-        <dl class="kv">
-          <dt>Summary</dt>
-          <dd>Versatile backend &amp; full-stack developer. Laravel core architecture, Breeze auth, Filament (TALL) admin panels, Docker &amp; Sail. Linux-native. MySQL / PostgreSQL specialist. Vue.js + Tailwind frontend integrations.</dd>
-        </dl>
-        <dl class="kv">
-          <dt>Experience</dt>
-          <dd>Megasoft Pvt. Ltd. — Full-stack / Backend, 2020 → present.</dd>
-        </dl>
-        <dl class="kv">
-          <dt>Proof</dt>
-          <dd>Ten live production artifacts — see <a href="#work">Deployed Artifacts</a>.</dd>
-        </dl>
-        <dl class="kv">
-          <dt>Education</dt>
-          <dd>Triton International College (+2, 2012–2014) · Greatwall International School (SLC, 2010–2012).</dd>
-        </dl>
-        <dl class="kv">
-          <dt>Soft skills</dt>
-          <dd>Technical problem solving · stakeholder collaboration · relentless learning.</dd>
-        </dl>
-        <dl class="kv">
-          <dt>Reach</dt>
-          <dd><a href="mailto:raktapyas@gmail.com">raktapyas@gmail.com</a> · <a href="https://raktapyas.github.io/portfilo" target="_blank" rel="noopener">raktapyas.github.io/portfilo</a></dd>
-        </dl>
+    <div class="section-inner">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">09 / Dossier</span>
+        <h2>Full dossier</h2>
+        <p class="section-lede">The complete curriculum vitae, in one collapsible block.</p>
       </div>
-    </details>
+
+      <details class="dossier" data-reveal>
+        <summary>Open the dossier — curriculum vitae</summary>
+        <div class="dossier__body">
+          <dl class="kv">
+            <dt>Target</dt>
+            <dd>Web development / IT support roles where six years of backend experience compounds.</dd>
+          </dl>
+          <dl class="kv">
+            <dt>Summary</dt>
+            <dd>Versatile backend &amp; full-stack developer. Laravel core architecture, Breeze auth, Filament (TALL) admin panels, Docker &amp; Sail. Linux-native. MySQL / PostgreSQL specialist. Vue.js + Tailwind frontend integrations.</dd>
+          </dl>
+          <dl class="kv">
+            <dt>Experience</dt>
+            <dd>Megasoft Pvt. Ltd. — Full-stack / Backend, 2020 → present.</dd>
+          </dl>
+          <dl class="kv">
+            <dt>Proof</dt>
+            <dd>Ten live production artifacts — see <a href="#work">Deployed Artifacts</a>.</dd>
+          </dl>
+          <dl class="kv">
+            <dt>Education</dt>
+            <dd>Triton International College (+2, 2012–2014) · Greatwall International School (SLC, 2010–2012).</dd>
+          </dl>
+          <dl class="kv">
+            <dt>Soft skills</dt>
+            <dd>Technical problem solving · stakeholder collaboration · relentless learning.</dd>
+          </dl>
+          <dl class="kv">
+            <dt>Reach</dt>
+            <dd><a href="mailto:raktapyas@gmail.com">raktapyas@gmail.com</a> · <a href="https://raktapyas.github.io/portfilo" target="_blank" rel="noopener">raktapyas.github.io/portfilo</a></dd>
+          </dl>
+        </div>
+      </details>
+    </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <a class="footer-brand" href="#top">
-      <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-        <path fill="currentColor" d="M1 1h5v5H1zM10 1h5v5h-5zM6 6h4v4H6zM1 10h5v5H1zM10 10h5v5h-5z"/>
-      </svg>
-      RAKTAPYAS
-    </a>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-      <a href="#resume">Dossier</a>
-    </nav>
+    <div class="footer-top">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill="currentColor" d="M1 1h5v5H1zM10 1h5v5h-5zM6 6h4v4H6zM1 10h5v5H1zM10 10h5v5h-5z"/>
+        </svg>
+        <span class="brand-name">RAKTAPYAS</span>
+      </a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#stack">Stack</a>
+        <a href="#themes">Themes</a>
+        <a href="#contact">Contact</a>
+        <a href="#resume">Dossier</a>
+      </nav>
+    </div>
     <div class="footer-note">
-      <span><i aria-hidden="true"></i> Available for work · 2026</span>
+      <span class="footer-status"><i aria-hidden="true"></i> Available for work · 2026</span>
       <span>© <span id="year">2026</span> Basudev Dhakal · Built with vanilla HTML, CSS &amp; JavaScript.</span>
     </div>
   </div>
 </footer>
 
-<script>
-/* ============================================================
-   RAKTAPYAS — runtime
-   ============================================================ */
-const $=(s,r=document)=>r.querySelector(s);
-const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
-const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------- data ---------- */
-const SKILLS=[
-  ['Laravel core / Eloquent',95],
-  ['Filament · TALL admin',90],
-  ['MySQL / PostgreSQL',90],
-  ['Linux · Bash',90],
-  ['Docker · Laravel Sail',85],
-  ['Tailwind CSS',85],
-  ['Git / GitHub',85],
-  ['Vue.js',80],
-  ['JavaScript ES6+',80],
-  ['Auth · Breeze · Sanctum',88]
-];
-const WORK=[
-  ['Himalaydoo','himalaydoo.com','https://www.himalaydoo.com','Food logistics','Ordering engineered like a supply line. Hot cargo, zero friction.'],
-  ['Karnali Mart','karnalimart.com','https://www.karnalimart.com','Organic e-commerce','The frontier marketplace dragged online. Commerce without borders.'],
-  ['Maya Sherpa','mayasherpa.com','https://www.mayasherpa.com','Media hub','A personal and media domain rendered at full fidelity.'],
-  ['Nitin Chand','nitinchand.com','https://www.nitinchand.com','Identity node','Sharp, fast, unmistakable — a name forged into a domain.'],
-  ['Prime Jagga','primejagga.com','https://www.primejagga.com','Real estate portal','Every plot indexed. Every boundary mapped. Every deal instant.'],
-  ['Shrijana Medical','shrijanamedical.com','https://www.shrijanamedical.com','Healthcare portal','Pharmacy-grade interface. Diagnostic channels with zero trust debt.'],
-  ['Swade Adda','swadeadda.com','https://www.swadeadda.com','Food delivery system','Multi-category dispatch — the table always wins.'],
-  ['Swan Disability','swandisabilityservice.com.au','https://www.swandisabilityservice.com.au','Care protocol · AU','International service portal built for dignity, engineered for scale.'],
-  ['Sasa Travels','sasatravels.com','https://www.sasatravels.com','Travel & booking','Itineraries that bend space-time. Bookings at light speed.'],
-  ['Yogikmela','yogikmala.com','https://www.yogikmala.com','Wellness','Ancient discipline deployed on modern rails. Breath meets bandwidth.']
-];
-
-/* ---------- render skills ---------- */
-const skillsGrid=$('#skillsGrid');
-if(skillsGrid){
-  skillsGrid.innerHTML=SKILLS.map(([name,pct])=>{
-    const lit=Math.round(pct/100*12);
-    const segs=Array.from({length:12},(_,i)=>`<i class="${i<lit?'f':''}"></i>`).join('');
-    return `<div class="skill">
-      <div class="skill__top"><span class="skill__name">${name}</span><span class="skill__pct">${pct}%</span></div>
-      <div class="meter" role="img" aria-label="${name}: ${pct} percent">${segs}</div>
-    </div>`;
-  }).join('');
-}
-
-/* ---------- render artifacts ---------- */
-const workGrid=$('#workGrid');
-if(workGrid){
-  workGrid.innerHTML=WORK.map(([title,domain,url,tag,desc],i)=>`
-    <article class="card">
-      <div class="card__top">
-        <span class="card__idx">ARTIFACT_${String(i+1).padStart(2,'0')}</span>
-        <span class="card__live"><i aria-hidden="true"></i>LIVE</span>
-      </div>
-      <h3 class="card__title">${title}</h3>
-      <span class="card__tag">${tag}</span>
-      <p class="card__desc">${desc}</p>
-      <a class="card__link" href="${url}" target="_blank" rel="noopener">${domain} <span aria-hidden="true">↗</span></a>
-    </article>`).join('');
-}
-
-/* ---------- ascii font ---------- */
-const F={
-  R:['██████╗ ','██╔══██╗','██████╔╝','██╔══██╗','██║  ██║','╚═╝  ╚═╝'],
-  A:[' █████╗ ','██╔══██╗','███████║','██╔══██║','██║  ██║','╚═╝  ╚═╝'],
-  K:['██╗  ██╗','██║ ██╔╝','█████╔╝ ','██╔═██╗ ','██║  ██╗','╚═╝  ╚═╝'],
-  T:['████████╗','╚══██╔══╝','   ██║   ','   ██║   ','   ██║   ','   ╚═╝   '],
-  P:['██████╗ ','██╔══██╗','██████╔╝','██╔═══╝ ','██║     ','╚═╝     '],
-  Y:['██╗   ██╗','╚██╗ ██╔╝',' ╚████╔╝ ','  ╚██╔╝  ','   ██║   ','   ╚═╝   '],
-  S:['███████╗','██╔════╝','███████╗','╚════██║','███████║','╚══════╝']
-};
-const NAME='RAKTAPYAS';
-const ROWS=[0,1,2,3,4,5].map(i=>NAME.split('').map(c=>F[c][i]).join(' '));
-
-/* ---------- color helpers ---------- */
-const GRADIENT=['#ffb3c1','#e01e37','#7a0a20'];
-const CIPHER='!<>-_=+*^?#{}[]()/|;:';
-const CIPHER_COLORS=['#7a0a20','#c41e3a','#ff6b81'];
-const RAIN='25Z*):.=+-|_ｦｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈﾊﾋﾎﾏﾐﾑﾒﾓﾔﾕﾗﾘﾜ';
-
-function hexToRgb(hex){
-  const n=parseInt(hex.replace('#',''),16);
-  return [(n>>16)&255,(n>>8)&255,n&255];
-}
-function mix(a,b,t){
-  return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
-}
-function css(rgb){
-  return `rgb(${Math.round(rgb[0])} ${Math.round(rgb[1])} ${Math.round(rgb[2])})`;
-}
-function gradientColor(stops,t){
-  t=Math.max(0,Math.min(1,t));
-  const scaled=t*(stops.length-1);
-  const i=Math.min(stops.length-2,Math.floor(scaled));
-  return mix(hexToRgb(stops[i]),hexToRgb(stops[i+1]),scaled-i);
-}
-function rand(list){return list[Math.floor(Math.random()*list.length)]}
-
-/* ---------- terminal text effect engine ---------- */
-class TerminalFX{
-  constructor(el){
-    this.el=el;
-    this.raf=0;
-    this.effect=null;
-    this._gl=-1;
-    this.build();
-  }
-  build(){
-    this.el.textContent='';
-    this.rows=ROWS.map((line,y)=>{
-      const row=document.createElement('div');
-      row.className='fx-row';
-      const cells=[];
-      for(let x=0;x<line.length;x++){
-        const span=document.createElement('span');
-        span.className='fx-cell';
-        span.textContent=line[x];
-        row.appendChild(span);
-        cells.push({
-          el:span,
-          ch:line[x],
-          x,
-          y,
-          space:line[x]===' ',
-          final:gradientColor(GRADIENT,(y/(ROWS.length-1))*.85+(x/(line.length-1))*.15)
-        });
-      }
-      this.el.appendChild(row);
-      return cells;
-    });
-    this.cols=ROWS[0].length;
-    this.rowsN=ROWS.length;
-    this.cells=this.rows.reduce((all,row)=>all.concat(row),[]);
-    this.reset();
-  }
-  reset(){
-    for(const c of this.cells){
-      c.el.textContent=c.ch;
-      c.el.style.color=css(c.final);
-      c.el.style.opacity='1';
-      c.el.style.transform='';
-    }
-    this._gl=-1;
-  }
-  clear(){
-    for(const c of this.cells){
-      c.el.textContent=' ';
-      c.el.style.color='transparent';
-      c.el.style.opacity='1';
-      c.el.style.transform='';
-    }
-    this._gl=-1;
-  }
-  play(name){
-    this.stop();
-    const fx=EFFECTS[name];
-    if(!fx){this.reset();return;}
-    this.effect=fx;
-    this.reset();
-    fx.init(this);
-    if(reduceMotion){this.effect=null;this.reset();return;}
-    const start=performance.now();
-    let last=start;
-    const loop=(now)=>{
-      if(!this.effect)return;
-      if(now-last<30){this.raf=requestAnimationFrame(loop);return;}
-      last=now;
-      const t=now-start;
-      if(fx.frame(t,this)){this.effect=null;this.reset();return;}
-      this.raf=requestAnimationFrame(loop);
-    };
-    this.raf=requestAnimationFrame(loop);
-  }
-  stop(){
-    cancelAnimationFrame(this.raf);
-    this.effect=null;
-  }
-}
-
-/* ---------- effects ---------- */
-const EFFECTS={
-  decrypt:{
-    desc:'Ciphertext resolves into the wordmark, left to right.',
-    init(fx){
-      const maxDelay=1100;
-      for(const c of fx.cells){
-        c.delay=(c.x/fx.cols)*maxDelay+Math.random()*140;
-      }
-      fx._gl=-1;
-    },
-    frame(t,fx){
-      const gt=Math.floor(t/70);
-      const refresh=gt!==fx._gl;
-      if(refresh)fx._gl=gt;
-      let maxEnd=0;
-      for(const c of fx.cells){
-        if(c.space){
-          if(refresh)c.el.textContent=' ';
-          c.el.style.color='transparent';
-          continue;
-        }
-        maxEnd=Math.max(maxEnd,c.delay+320);
-        if(t<c.delay){
-          if(refresh){
-            c.el.textContent=rand(CIPHER);
-            c.el.style.color=rand(CIPHER_COLORS);
-          }
-        }else{
-          const p=Math.min(1,(t-c.delay)/320);
-          c.el.textContent=c.ch;
-          c.el.style.color=css(mix(hexToRgb('#ff3b5c'),c.final,p));
-        }
-      }
-      return t>maxEnd+120;
-    }
-  },
-  rain:{
-    desc:'Crimson rain falls, then the glyphs settle into place.',
-    init(fx){
-      fx.clear();
-      fx._cols=Array.from({length:fx.cols},()=>({
-        offset:Math.random()*30,
-        speed:4+Math.random()*5,
-        trail:4+Math.random()*7
-      }));
-      for(const c of fx.cells){
-        c.delay2=(c.x/fx.cols)*900+Math.random()*400;
-      }
-      fx._gl=-1;
-    },
-    frame(t,fx){
-      const rainTime=1500;
-      const gt=Math.floor(t/60);
-      const refresh=gt!==fx._gl;
-      if(refresh)fx._gl=gt;
-      if(t<rainTime){
-        for(const c of fx.cells){
-          const col=fx._cols[c.x];
-          const head=((t/1000)*col.speed+col.offset)%(fx.rowsN+col.trail)-col.trail;
-          const d=head-c.y;
-          if(d>=0&&d<col.trail){
-            if(refresh)c.el.textContent=rand(RAIN);
-            const p=1-d/col.trail;
-            c.el.style.color=css(mix(hexToRgb('#3a0a14'),hexToRgb('#ffd0d8'),p));
-            c.el.style.opacity='1';
-          }else if(c.y<head){
-            if(refresh)c.el.textContent=Math.random()<.12?rand(RAIN):' ';
-            c.el.style.color='#5a1522';
-            c.el.style.opacity='.55';
-          }else{
-            c.el.textContent=' ';
-            c.el.style.opacity='1';
-          }
-        }
-        return false;
-      }
-      const rt=t-rainTime;
-      let maxEnd=0;
-      for(const c of fx.cells){
-        maxEnd=Math.max(maxEnd,c.delay2+300);
-        if(rt<c.delay2){
-          if(refresh)c.el.textContent=c.space?' ':rand(RAIN);
-          c.el.style.color='#5a1522';
-          c.el.style.opacity='1';
-        }else{
-          const p=Math.min(1,(rt-c.delay2)/300);
-          c.el.textContent=c.ch;
-          c.el.style.color=css(mix(hexToRgb('#e01e37'),c.final,p));
-          c.el.style.opacity='1';
-        }
-      }
-      return rt>maxEnd+150;
-    }
-  },
-  beams:{
-    desc:'Light beams sweep the grid and leave a crimson gradient behind.',
-    init(fx){
-      fx.clear();
-      for(const c of fx.cells){
-        c.delay=(c.x/fx.cols)*700+Math.abs(c.y-2.5)*90;
-      }
-      fx._gl=-1;
-    },
-    frame(t,fx){
-      const sweep=1200;
-      if(t<sweep){
-        const beamX=((t/sweep)*(fx.cols+24))-12;
-        for(const c of fx.cells){
-          const dist=Math.abs(c.x-beamX);
-          if(dist<2.2){
-            c.el.textContent=c.space?' ':c.ch;
-            c.el.style.color=css(mix(hexToRgb('#ff3b5c'),hexToRgb('#ffffff'),1-dist/2.2));
-            c.el.style.opacity='1';
-          }else if(c.x<beamX){
-            c.el.textContent=c.space?' ':c.ch;
-            c.el.style.color=css(mix(hexToRgb('#7a0a20'),c.final,.35));
-            c.el.style.opacity='.55';
-          }else{
-            c.el.textContent=' ';
-            c.el.style.opacity='1';
-          }
-        }
-        return false;
-      }
-      const vt=t-sweep;
-      if(vt<700){
-        const beamY=((vt/700)*(fx.rowsN+3))-1.5;
-        for(const c of fx.cells){
-          const dist=Math.abs(c.y-beamY);
-          if(dist<1.4){
-            c.el.textContent=c.space?' ':c.ch;
-            c.el.style.color='#ffffff';
-            c.el.style.opacity='1';
-          }else{
-            const p=Math.min(1,(t-1200)/500);
-            c.el.textContent=c.space?' ':c.ch;
-            c.el.style.color=css(mix(hexToRgb('#ff3b5c'),c.final,Math.min(1,p+.2)));
-            c.el.style.opacity='1';
-          }
-        }
-        return false;
-      }
-      for(const c of fx.cells){
-        c.el.textContent=c.space?' ':c.ch;
-        c.el.style.color=css(c.final);
-        c.el.style.opacity='1';
-      }
-      return true;
-    }
-  },
-  waves:{
-    desc:'Characters rise on a sine wave and settle into the final gradient.',
-    init(fx){
-      for(const c of fx.cells){
-        c.delay=(c.x/fx.cols)*900+120+Math.sin((c.x/fx.cols)*Math.PI*4+c.y*.4)*120;
-        c.el.style.opacity='0';
-        c.el.style.transform='translateY(1.2em)';
-      }
-    },
-    frame(t,fx){
-      let maxEnd=0;
-      for(const c of fx.cells){
-        maxEnd=Math.max(maxEnd,c.delay+800);
-        const p=Math.max(0,Math.min(1,(t-c.delay)/800));
-        const e=1-Math.pow(1-p,3);
-        c.el.textContent=c.space?' ':c.ch;
-        c.el.style.opacity=String(e);
-        const y=(1-e)*1.4;
-        const x=Math.sin((1-p)*Math.PI*2+c.x*.35)*(1-e)*.5;
-        c.el.style.transform=`translate(${x.toFixed(3)}em, ${y.toFixed(3)}em)`;
-        c.el.style.color=css(mix(hexToRgb('#ff3b5c'),c.final,Math.min(1,p*1.1)));
-      }
-      return t>maxEnd+100;
-    }
-  }
-};
-
-/* ---------- hero ---------- */
-const heroPre=$('#heroPre');
-const heroFx=heroPre?new TerminalFX(heroPre):null;
-if(heroFx&&heroPre){
-  const replay=()=>heroFx.play('decrypt');
-  heroPre.setAttribute('role','button');
-  heroPre.setAttribute('tabindex','0');
-  heroPre.setAttribute('aria-label','Replay the RAKTAPYAS wordmark animation');
-  heroPre.title='Click to replay';
-  heroPre.style.cursor='pointer';
-  heroPre.addEventListener('click',replay);
-  heroPre.addEventListener('keydown',e=>{
-    if(e.key==='Enter'||e.key===' '){e.preventDefault();replay();}
-  });
-  setTimeout(replay,300);
-}
-
-/* ---------- effects panel ---------- */
-const showroomPre=$('#showroomPre');
-const showroomFx=showroomPre?new TerminalFX(showroomPre):null;
-const fxButtons=$$('.fx-btn[data-effect]');
-const fxDesc=$('#fxDesc');
-const fxPanel=$('#fxPanel');
-const ASCII_DESC='Density-mapped ASCII with pointer scatter and ambient glitches.';
-let userPicked=false;
-let asciiMode=true;
-
-function setMode(name){
-  asciiMode=name==='ascii';
-  fxPanel?.classList.toggle('is-ascii',asciiMode);
-  if(fxDesc)fxDesc.textContent=asciiMode?ASCII_DESC:(EFFECTS[name]?.desc||'');
-  window.asciiControl?.setActive(asciiMode);
-}
-
-if(showroomFx){
-  fxButtons.forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      userPicked=true;
-      const name=btn.dataset.effect;
-      fxButtons.forEach(b=>{
-        const on=b===btn;
-        b.classList.toggle('active',on);
-        b.setAttribute('aria-selected',String(on));
-      });
-      setMode(name);
-      if(!asciiMode)showroomFx.play(name);
-    });
-  });
-  $('#fxReplay')?.addEventListener('click',()=>{
-    const active=$('.fx-btn.active[data-effect]');
-    if(!active)return;
-    if(active.dataset.effect==='ascii')window.asciiControl?.restart();
-    else showroomFx.play(active.dataset.effect);
-  });
-  const io=new IntersectionObserver(entries=>{
-    if(entries.some(e=>e.isIntersecting)){
-      if(!userPicked&&!asciiMode)showroomFx.play('decrypt');
-      io.disconnect();
-    }
-  },{threshold:.3});
-  io.observe($('#effects'));
-}
-
-/* ---------- QR reveal cards ---------- */
-$$('.qr-card').forEach(card=>{
-  const toggle=()=>{
-    const open=card.classList.toggle('open');
-    card.setAttribute('aria-pressed',String(open));
-    const lock=card.querySelector('.qr-card__lock');
-    if(lock)lock.textContent=open?'REVEALED':'HIDDEN · CLICK';
-  };
-  card.addEventListener('click',toggle);
-  card.addEventListener('keydown',e=>{
-    if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}
-  });
-});
-
-/* ---------- mobile menu ---------- */
-const menuBtn=$('#menuBtn');
-const mobileMenu=$('#mobileMenu');
-function closeMenu(){
-  if(!mobileMenu)return;
-  mobileMenu.classList.remove('open');
-  menuBtn?.setAttribute('aria-expanded','false');
-  menuBtn?.setAttribute('aria-label','Open menu');
-}
-menuBtn?.addEventListener('click',()=>{
-  const open=mobileMenu.classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded',String(open));
-  menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');
-});
-mobileMenu?.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
-addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
-
-/* ---------- pixel field ---------- */
-const field=$('#pixelField');
-if(field){
-  const ctx=field.getContext('2d');
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-  const COLORS=['#e01e37','#ff3b5c','#7a0a20','#ff8fa3','#c41e3a'];
-  let pixels=[];
-  let raf=0;
-
-  function build(){
-    const w=innerWidth,h=innerHeight;
-    field.width=Math.round(w*dpr);
-    field.height=Math.round(h*dpr);
-    field.style.width=w+'px';
-    field.style.height=h+'px';
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    const cell=14;
-    const cols=Math.ceil(w/cell),rows=Math.ceil(h/cell);
-    pixels=[];
-    for(let y=0;y<rows;y++){
-      for(let x=0;x<cols;x++){
-        if(Math.random()<.045){
-          pixels.push({
-            x:x*cell+(Math.random()*6-3),
-            y:y*cell+(Math.random()*6-3),
-            s:Math.random()<.15?4:2,
-            c:COLORS[Math.floor(Math.random()*COLORS.length)],
-            a:.08+Math.random()*.32,
-            phase:Math.random()*Math.PI*2,
-            speed:.15+Math.random()*.5
-          });
-        }
-      }
-    }
-  }
-
-  function draw(t){
-    ctx.clearRect(0,0,innerWidth,innerHeight);
-    for(const p of pixels){
-      const tw=reduceMotion?1:.65+.35*Math.sin(t/1000*p.speed+p.phase);
-      ctx.globalAlpha=p.a*tw;
-      ctx.fillStyle=p.c;
-      ctx.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s);
-    }
-    ctx.globalAlpha=1;
-    if(!reduceMotion)raf=requestAnimationFrame(draw);
-  }
-
-  build();
-  if(reduceMotion)draw(0);else raf=requestAnimationFrame(draw);
-  addEventListener('resize',()=>{
-    cancelAnimationFrame(raf);
-    build();
-    if(reduceMotion)draw(0);else raf=requestAnimationFrame(draw);
-  });
-}
-
-/* ---------- year ---------- */
-const year=$('#year');
-if(year)year.textContent=String(new Date().getFullYear());
-</script>
-<script type="module">
-  import AsciiEngine from './ascii-engine.js';
-
-  const stage = document.getElementById('asciiStage');
-  const fxPanel = document.getElementById('fxPanel');
-
-  const renderWordmark = (text = 'RAKTAPYAS', width = 1200, height = 420) => {
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-
-    const ctx = canvas.getContext('2d', { alpha: false });
-    ctx.fillStyle = '#000';
-    ctx.fillRect(0, 0, width, height);
-    ctx.fillStyle = '#fff';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-
-    let size = Math.round(height * 0.9);
-    const maxWidth = width * 0.9;
-
-    do {
-      ctx.font = `900 ${size}px "JetBrains Mono", "Courier New", monospace`;
-      size -= 2;
-    } while (ctx.measureText(text).width > maxWidth && size > 12);
-
-    ctx.fillText(text, width / 2, height / 2);
-    return canvas;
-  };
-
-  const loadWithFallback = async (engine, src, text = 'RAKTAPYAS') => {
-    try {
-      if (!src) throw new Error('No ASCII source configured');
-      await engine.load(src);
-      return false;
-    } catch (error) {
-      await engine.load(wordmarkSource(text));
-      return true;
-    }
-  };
-
-  const wordmarkSource = (text = 'RAKTAPYAS') => {
-    const rect = stage.getBoundingClientRect();
-    const width = 1200;
-    const ratio = rect.width > 0 && rect.height > 0 ? rect.height / rect.width : 0.35;
-    const height = Math.max(160, Math.round(width * ratio));
-    return renderWordmark(text, width, height);
-  };
-
-  if (stage) {
-    const engine = new AsciiEngine(stage, {
-      fontSize: 12,
-      density: ' .:-=+*#%@',
-      color: '#ff3b5c',
-      background: null,
-      fit: 'contain',
-      gamma: 1.05,
-      morphSpeed: 8,
-      pointerRadius: 120,
-      pointerStrength: 0.9,
-      ambient: true,
-      glitchChance: 0.0012,
-      glitchInterval: 110,
-      maxDPR: 2
-    });
-
-    let loaded = false;
-    let visible = false;
-    let fallback = false;
-    let refreshTimer = 0;
-    let active = fxPanel ? fxPanel.classList.contains('is-ascii') : true;
-
-    const sync = () => {
-      if (loaded && visible && active) engine.start();
-      else engine.stop();
-    };
-
-    const io = new IntersectionObserver((entries) => {
-      visible = entries.some((entry) => entry.isIntersecting);
-      sync();
-    }, { threshold: 0.15 });
-
-    io.observe(stage);
-
-    const ensureSource = async () => {
-      if (!fallback || !loaded) return;
-      const rect = stage.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const want = Math.max(160, Math.round(1200 * (rect.height / rect.width)));
-      const have = engine._image?.height || 0;
-      if (Math.abs(want - have) > 8) {
-        await engine.load(wordmarkSource('RAKTAPYAS'));
-      }
-    };
-
-    window.asciiControl = {
-      setActive(value) {
-        active = Boolean(value);
-        if (!active) {
-          sync();
-          return;
-        }
-        requestAnimationFrame(async () => {
-          await ensureSource();
-          engine.resize();
-          sync();
-        });
-      },
-      restart() {
-        active = true;
-        engine.resize();
-        sync();
-      }
-    };
-
-    const boot = async () => {
-      if (document.fonts?.ready) await document.fonts.ready;
-      fallback = await loadWithFallback(engine, stage.dataset.src, 'RAKTAPYAS');
-      loaded = true;
-      window.asciiEngine = engine;
-      sync();
-    };
-
-    window.addEventListener('resize', () => {
-      if (!fallback || !loaded) return;
-      clearTimeout(refreshTimer);
-      refreshTimer = setTimeout(async () => {
-        const rect = stage.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        await engine.load(wordmarkSource('RAKTAPYAS'));
-        sync();
-      }, 200);
-    }, { passive: true });
-
-    boot();
-  }
-</script>
+<script type="module" src="./site.js"></script>
 </body>
 </html>

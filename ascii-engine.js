@@ -2,6 +2,7 @@ const DEFAULTS = Object.freeze({
   density: ' .:-=+*#%@',
   fontSize: 14,
   fontFamily: '"Courier New", Courier, monospace',
+  fontWeight: 400,
   lineHeight: 1,
   color: '#e01e37',
   background: null,
@@ -49,6 +50,7 @@ export default class AsciiEngine {
     o.density = String(o.density == null ? DEFAULTS.density : o.density);
     if (!o.density.length) throw new Error('AsciiEngine: density must not be empty');
     o.fontSize = Math.max(1, Number(o.fontSize) || DEFAULTS.fontSize);
+    o.fontWeight = Math.max(100, Math.min(900, Number(o.fontWeight) || DEFAULTS.fontWeight));
     o.lineHeight = Math.max(0.1, Number(o.lineHeight) || DEFAULTS.lineHeight);
     o.gamma = Math.max(0.01, Number(o.gamma) || DEFAULTS.gamma);
     o.morphSpeed = Math.max(0.001, Number(o.morphSpeed) || DEFAULTS.morphSpeed);
@@ -266,7 +268,7 @@ export default class AsciiEngine {
 
   _measure() {
     const o = this.options;
-    this.ctx.font = `${o.fontSize}px ${o.fontFamily}`;
+    this.ctx.font = `${o.fontWeight} ${o.fontSize}px ${o.fontFamily}`;
     const width = this.ctx.measureText('M').width;
     this._cellW = Math.max(1, width || o.fontSize * 0.6);
     this._cellH = Math.max(1, o.fontSize * o.lineHeight);
