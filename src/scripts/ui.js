@@ -128,6 +128,10 @@ function initQrCards() {
       const next = card.getAttribute('aria-pressed') !== 'true';
 
       card.setAttribute('aria-pressed', String(next));
+      card.setAttribute(
+        'aria-label',
+        `${next ? 'Hide' : 'Reveal'} ${card.dataset.label || 'QR code'}`
+      );
       const lock = card.querySelector('.qr-card__lock');
       if (lock) lock.textContent = next ? 'REVEALED' : 'HIDDEN · CLICK';
     });

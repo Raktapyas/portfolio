@@ -163,6 +163,8 @@ export function initCursorStory() {
   }
 
   function onMove(event) {
+    if (reducedMotion.matches) return;
+
     const x = event.clientX;
     const y = event.clientY;
 
@@ -205,6 +207,8 @@ export function initCursorStory() {
   }
 
   function onDown(event) {
+    if (reducedMotion.matches) return;
+
     ripples.push({
       x: event.clientX,
       y: event.clientY,
@@ -239,6 +243,13 @@ export function initCursorStory() {
     crosshair.classList.remove('is-visible');
     clearCard();
     showLore(null);
+    trail.length = 0;
+    ripples.length = 0;
+
+    if (frame) {
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+    }
   }
 
   resize();
@@ -247,6 +258,7 @@ export function initCursorStory() {
   window.addEventListener('pointermove', onMove, { passive: true });
   window.addEventListener('pointerdown', onDown, { passive: true });
   document.documentElement.addEventListener('pointerleave', onLeave);
+  window.addEventListener('blur', onLeave);
   document.addEventListener('visibilitychange', onVisibility);
   window.addEventListener('themechange', onThemeChange);
   reducedMotion.addEventListener('change', onMotionChange);

@@ -1,5 +1,5 @@
 ---
-import { THEMES } from '../lib/themes.js';
+import { THEMES, DEFAULT_THEME } from '../lib/themes.js';
 import SectionHead from './SectionHead.astro';
 ---
 <section
@@ -23,7 +23,8 @@ import SectionHead from './SectionHead.astro';
             type="button"
             role="radio"
             data-theme-option={theme.id}
-            aria-checked={theme.id === 'crimson' ? 'true' : 'false'}
+            aria-checked={theme.id === DEFAULT_THEME ? 'true' : 'false'}
+            tabindex={theme.id === DEFAULT_THEME ? '0' : '-1'}
           >
             <span class="theme-preview" aria-hidden="true">
               {theme.colors.map((color) => <span style={`--c:${color}`}></span>)}

@@ -1,4 +1,4 @@
-import { readFile, access } from 'node:fs/promises';
+import { readFile, access, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WORK, SKILLS, STATS, TECH } from '../src/data/site.js';
@@ -115,6 +115,38 @@ checks.push([
 checks.push([
   'no root-absolute asset path skips the base',
   !/(?:src|href)="\/(?!portfolio\/)/.test(html),
+]);
+
+const srcsetRefs = [...html.matchAll(/srcset="([^"]+)"/g)].flatMap((match) =>
+  match[1]
+    .split(',')
+    .map((part) => part.trim().split(/\s+/)[0])
+    .filter(Boolean)
+);
+
+checks.push([
+  'no root-absolute srcset path skips the base',
+  srcsetRefs.every((ref) => !ref.startsWith('/') || ref.startsWith('/portfolio/')),
+]);
+
+let cssFiles = [];
+try {
+  cssFiles = (await readdir(path.join(root, 'dist', 'assets'))).filter((file) =>
+    file.endsWith('.css')
+  );
+} catch {
+  cssFiles = [];
+}
+
+const unbasedCssFiles = [];
+for (const file of cssFiles) {
+  const css = await readFile(path.join(root, 'dist', 'assets', file), 'utf8');
+  if (/url\(\s*['"]?\/(?!portfolio\/)/.test(css)) unbasedCssFiles.push(file);
+}
+
+checks.push([
+  `no root-absolute CSS url() skips the base (${cssFiles.length} stylesheets)`,
+  unbasedCssFiles.length === 0,
 ]);
 
 let failed = 0;

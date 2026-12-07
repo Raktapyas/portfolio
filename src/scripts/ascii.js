@@ -77,6 +77,7 @@ export function initAscii() {
   const engine = new AsciiEngine(stage, {
     fontSize: 15,
     fontWeight: 600,
+    fontFamily: WORDMARK_FAMILY,
     density: ' .:-=+*#%@',
     color: () => accent,
     background: null,
@@ -139,6 +140,6 @@ export function initAscii() {
     updatePaletteLabel(event.detail);
   });
 
-  window.asciiEngine = engine;
+  if (import.meta.env.DEV) window.asciiEngine = engine;
   boot();
 }

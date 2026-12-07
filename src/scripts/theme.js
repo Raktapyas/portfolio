@@ -25,7 +25,9 @@ export function getTheme() {
 
 function updateSwitcher(id) {
   document.querySelectorAll('[data-theme-option]').forEach((button) => {
-    button.setAttribute('aria-checked', String(button.dataset.themeOption === id));
+    const checked = button.dataset.themeOption === id;
+    button.setAttribute('aria-checked', String(checked));
+    button.tabIndex = checked ? 0 : -1;
   });
 }
 

@@ -26,6 +26,7 @@ const discordQr = assetUrl(base, 'assets/discord-qr.png');
         type="button"
         aria-pressed="false"
         aria-label="Reveal WhatsApp QR code"
+        data-label="WhatsApp QR code"
       >
         <span class="qr-card__label">Channel I · WhatsApp</span>
         <span class="qr-card__imgwrap">
@@ -35,7 +36,13 @@ const discordQr = assetUrl(base, 'assets/discord-qr.png');
         <small class="qr-card__hint">direct line</small>
       </button>
 
-      <button class="qr-card" type="button" aria-pressed="false" aria-label="Reveal Discord QR code">
+      <button
+        class="qr-card"
+        type="button"
+        aria-pressed="false"
+        aria-label="Reveal Discord QR code"
+        data-label="Discord QR code"
+      >
         <span class="qr-card__label">Channel II · Discord</span>
         <span class="qr-card__imgwrap">
           <img src={discordQr} alt="Discord QR code" width="320" height="320" loading="lazy" />

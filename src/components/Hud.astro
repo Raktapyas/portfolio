@@ -1,5 +1,5 @@
 ---
-import { THEMES } from '../lib/themes.js';
+import { THEMES, DEFAULT_THEME } from '../lib/themes.js';
 ---
 <header class="site-header" id="siteHeader">
   <div class="nav-inner">
@@ -29,7 +29,8 @@ import { THEMES } from '../lib/themes.js';
               type="button"
               role="radio"
               data-theme-option={theme.id}
-              aria-checked={theme.id === 'crimson' ? 'true' : 'false'}
+              aria-checked={theme.id === DEFAULT_THEME ? 'true' : 'false'}
+              tabindex={theme.id === DEFAULT_THEME ? '0' : '-1'}
               aria-label={`${theme.label} theme`}
               title={theme.label}
               style={`--swatch:${theme.colors[0]}`}
