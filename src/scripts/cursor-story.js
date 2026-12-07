@@ -170,6 +170,7 @@ export function initCursorStory() {
 
     crosshair.classList.add('is-visible');
     crosshair.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    body.classList.add('has-custom-cursor');
 
     const deltaX = x - lastX;
     const deltaY = y - lastY;

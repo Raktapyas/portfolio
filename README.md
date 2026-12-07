@@ -58,7 +58,8 @@ cycle. The choice persists in `localStorage` and applies before first paint.
 
 The site deploys with the official Astro GitHub Pages action
 (`withastro/action@v6` + `actions/deploy-pages@v5`) from
-`.github/workflows/deploy.yml`.
+`.github/workflows/deploy.yml`. A `verify` job runs `npm run verify` first, so
+failing unit tests, builds, or smoke checks block the Pages upload.
 
 One-time repository setup:
 
