@@ -1,0 +1,31 @@
+---
+import SectionHead from './SectionHead.astro';
+---
+<section
+  class="section section--deep"
+  id="effects"
+  data-lore="TERMINAL · density-mapped ASCII · pointer scatter · vanilla JS"
+>
+  <div class="section-inner">
+    <SectionHead
+      index="06"
+      eyebrow="Terminal"
+      title="Live rendering"
+      lede="An interactive image-to-ASCII renderer, live in vanilla JavaScript. Move your cursor across the canvas."
+    />
+
+    <div class="terminal" data-reveal>
+      <div class="terminal__bar">
+        <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="terminal__title">raktapyas@portfolio: ~/ascii</span>
+      </div>
+      <div class="terminal__screen" id="fxPanel">
+        <canvas id="asciiStage" class="ascii-canvas" data-src="" aria-hidden="true"></canvas>
+      </div>
+      <div class="terminal__meta">
+        <span>density-mapped ASCII · pointer scatter · ambient glitches</span>
+        <span>engine: <b>vanilla JS</b> · palette: <b id="asciiPalette">Blood CRT</b> · fps: <b>~30</b></span>
+      </div>
+    </div>
+  </div>
+</section>

@@ -61,6 +61,24 @@ const checks = [
   ['themes level renders', /id="themes"/.test(html)],
   ...THEMES.map((theme) => [`theme ${theme.label} renders`, html.includes(theme.label)]),
   ['tech marquee renders', TECH.every((item) => html.includes(item))],
+  ['terminal level renders', /id="effects"/.test(html)],
+  ['ascii stage renders', /id="asciiStage"/.test(html)],
+  ['chronicle level renders', /id="chronicle"/.test(html)],
+  [
+    'timeline entries render',
+    ['Megasoft', 'Triton International College', 'Greatwall International School'].every((item) =>
+      html.includes(item)
+    ),
+  ],
+  ['contact level renders', /id="contact"/.test(html)],
+  ['dossier level renders', /id="resume"/.test(html)],
+  ['WhatsApp QR uses the base path', /\/portfolio\/assets\/whatsapp-qr\.png/.test(html)],
+  ['Discord QR uses the base path', /\/portfolio\/assets\/discord-qr\.png/.test(html)],
+  ['email channel renders', /mailto:raktapyas@gmail\.com/.test(html)],
+  ['live site link renders', /https:\/\/raktapyas\.github\.io\/portfolio/.test(html)],
+  ['dossier summary renders', /Versatile backend &amp; full-stack developer/.test(html)],
+  ['footer renders', /System 06|SYSTEM 06/.test(html)],
+  ['footer year hook renders', /id="year"/.test(html)],
 ];
 
 let failed = 0;
