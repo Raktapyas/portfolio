@@ -8,6 +8,7 @@ import AsciiEngine from './ascii-engine.js';
 import { THEMES } from '../lib/themes.js';
 
 const WORDMARK_FAMILY = '"JetBrains Mono", "Courier New", monospace';
+const coarsePointer = window.matchMedia('(pointer: coarse)');
 
 function readAccent() {
   return (
@@ -84,7 +85,7 @@ export function initAscii() {
     morphSpeed: 8,
     pointerRadius: 120,
     pointerStrength: 0.9,
-    ambient: true,
+    ambient: !coarsePointer.matches,
     glitchChance: 0.0012,
     glitchInterval: 110,
     maxDPR: 2,

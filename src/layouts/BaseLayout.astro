@@ -49,6 +49,14 @@ const description =
         } catch (error) {
           /* Storage can be unavailable in private contexts. */
         }
+
+        window.addEventListener('load', function () {
+          window.setTimeout(function () {
+            if (document.documentElement.classList.contains('reveals-ready')) return;
+            var hidden = document.querySelectorAll('[data-reveal]');
+            for (var i = 0; i < hidden.length; i += 1) hidden[i].classList.add('is-visible');
+          }, 1200);
+        });
       })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -84,12 +92,15 @@ const description =
       import { initCursorStory } from '../scripts/cursor-story.js';
       import { initAudio } from '../scripts/audio.js';
 
-      initTheme();
-      initBoot();
-      initUi();
-      initAscii();
-      initCursorStory();
-      initAudio();
+      const inits = [initTheme, initBoot, initUi, initAscii, initCursorStory, initAudio];
+
+      for (const init of inits) {
+        try {
+          init();
+        } catch (error) {
+          console.error(`[SYSTEM 06] ${init.name} failed`, error);
+        }
+      }
     </script>
   </body>
 </html>

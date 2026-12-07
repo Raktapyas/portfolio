@@ -226,6 +226,8 @@ export function initUi() {
   initCountUp();
   initHudLevel();
 
+  document.documentElement.classList.add('reveals-ready');
+
   window.addEventListener('load', () => {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => document.documentElement.classList.remove('no-transitions'));
