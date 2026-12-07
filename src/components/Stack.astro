@@ -1,0 +1,48 @@
+---
+import { SKILLS, TECH } from '../data/site.js';
+import SectionHead from './SectionHead.astro';
+import SkillMeter from './SkillMeter.astro';
+
+const loop = [...TECH, ...TECH];
+---
+<section
+  class="section"
+  id="stack"
+  data-lore="ARSENAL · Laravel, Filament, MySQL / PostgreSQL, Docker, Linux"
+>
+  <div class="section-inner">
+    <SectionHead
+      index="03"
+      eyebrow="Arsenal"
+      title="Skills"
+      lede="Scored out of 100, measured in production rather than tutorials."
+    />
+
+    <div class="stack-grid">
+      <div class="skills-list">
+        {SKILLS.map(([name, score]) => <SkillMeter name={name} score={score} />)}
+      </div>
+
+      <aside class="stack-note" data-reveal>
+        <h3>Core stack</h3>
+        <p>
+          The tools I reach for when a system has to survive real traffic, real data, and real
+          operators.
+        </p>
+        <ul>
+          <li>Laravel + Filament</li>
+          <li>MySQL / PostgreSQL</li>
+          <li>Docker + Laravel Sail</li>
+          <li>Vue.js + Tailwind</li>
+          <li>Linux + Git</li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="techMarquee">
+        {loop.map((item) => <span>{item}</span>)}
+      </div>
+    </div>
+  </div>
+</section>

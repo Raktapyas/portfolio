@@ -97,6 +97,14 @@ ol {
   padding: 0;
 }
 
+kbd {
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+}
+
 :focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 3px;

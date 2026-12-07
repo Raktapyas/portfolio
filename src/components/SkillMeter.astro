@@ -1,0 +1,13 @@
+---
+const { name, score } = Astro.props;
+const filled = Math.round((score / 100) * 12);
+---
+<div class="skill" data-reveal>
+  <div class="skill__top">
+    <span class="skill__name">{name}</span>
+    <span class="skill__pct">{score}</span>
+  </div>
+  <div class="meter" role="img" aria-label={`${name}: ${score} out of 100`} data-score={score}>
+    {Array.from({ length: 12 }).map((_, index) => <i class={index < filled ? 'f' : ''}></i>)}
+  </div>
+</div>
