@@ -1,0 +1,158 @@
+/* ============================================================
+   RAKTAPYAS // SYSTEM 06 — CRT theme tokens
+   Four palettes on a shared --t-* contract.
+   The inline bootstrap in BaseLayout sets data-theme before
+   first paint; :root carries the crimson fallback.
+   ============================================================ */
+
+:root,
+[data-theme="crimson"] {
+  color-scheme: dark;
+  --t-bg-deep: #07070c;
+  --t-bg: #0d0d14;
+  --t-surface: #14141f;
+  --t-surface-2: #1b1b2a;
+  --t-border-subtle: #262638;
+  --t-border-strong: #4a4a66;
+  --t-text: #e2e2ef;
+  --t-text-secondary: #b8b8d0;
+  --t-text-muted: #8a8aa8;
+  --t-brand: #e01e37;
+  --t-brand-text: #ff6b7d;
+  --t-brand-soft: rgba(224, 30, 55, 0.16);
+  --t-brand-ink: #ffffff;
+  --t-selection: #3a2028;
+  --t-field-bg: #07070c;
+  --t-field-dim: #3a2028;
+  --t-field-mid: #7a0a20;
+  --t-field-lit: #e01e37;
+  --t-field-hover: #ff3b5c;
+  --t-field-crest: #ffb3c1;
+  --t-scanline: rgba(255, 107, 125, 0.06);
+  --t-grid: rgba(255, 107, 125, 0.05);
+  --t-glow: rgba(224, 30, 55, 0.32);
+  --t-shadow: rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="tokyo-night"] {
+  color-scheme: dark;
+  --t-bg-deep: #080b0a;
+  --t-bg: #0d1117;
+  --t-surface: #141b20;
+  --t-surface-2: #1a242b;
+  --t-border-subtle: #24322c;
+  --t-border-strong: #46624f;
+  --t-text: #d8f3dc;
+  --t-text-secondary: #b7d8c1;
+  --t-text-muted: #85a894;
+  --t-brand: #9ece6a;
+  --t-brand-text: #b9e08a;
+  --t-brand-soft: rgba(158, 206, 106, 0.16);
+  --t-brand-ink: #08100a;
+  --t-selection: #223428;
+  --t-field-bg: #070b09;
+  --t-field-dim: #2e4a2c;
+  --t-field-mid: #5d8a45;
+  --t-field-lit: #9ece6a;
+  --t-field-hover: #bbdd97;
+  --t-field-crest: #daecc6;
+  --t-scanline: rgba(158, 206, 106, 0.07);
+  --t-grid: rgba(158, 206, 106, 0.05);
+  --t-glow: rgba(158, 206, 106, 0.3);
+  --t-shadow: rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="gruvbox"] {
+  color-scheme: dark;
+  --t-bg-deep: #12100e;
+  --t-bg: #1b1917;
+  --t-surface: #24211e;
+  --t-surface-2: #2f2a25;
+  --t-border-subtle: #3c3836;
+  --t-border-strong: #665c54;
+  --t-text: #f0d9a8;
+  --t-text-secondary: #d4be98;
+  --t-text-muted: #a89984;
+  --t-brand: #e0a458;
+  --t-brand-text: #f2c078;
+  --t-brand-soft: rgba(224, 164, 88, 0.16);
+  --t-brand-ink: #171008;
+  --t-selection: #504945;
+  --t-field-bg: #12100e;
+  --t-field-dim: #4a3a24;
+  --t-field-mid: #8a6534;
+  --t-field-lit: #e0a458;
+  --t-field-hover: #f2c078;
+  --t-field-crest: #f8dfb8;
+  --t-scanline: rgba(224, 164, 88, 0.07);
+  --t-grid: rgba(224, 164, 88, 0.05);
+  --t-glow: rgba(224, 164, 88, 0.3);
+  --t-shadow: rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="catppuccin"] {
+  color-scheme: dark;
+  --t-bg-deep: #0b0b12;
+  --t-bg: #11111b;
+  --t-surface: #181825;
+  --t-surface-2: #1e1e2e;
+  --t-border-subtle: #313244;
+  --t-border-strong: #585b70;
+  --t-text: #d8defc;
+  --t-text-secondary: #cdd6f4;
+  --t-text-muted: #9399b2;
+  --t-brand: #89b4fa;
+  --t-brand-text: #a9c8fb;
+  --t-brand-soft: rgba(137, 180, 250, 0.16);
+  --t-brand-ink: #0a1020;
+  --t-selection: #45475a;
+  --t-field-bg: #090910;
+  --t-field-dim: #2c3a5c;
+  --t-field-mid: #4d6ba4;
+  --t-field-lit: #89b4fa;
+  --t-field-hover: #accafc;
+  --t-field-crest: #d2e2fd;
+  --t-scanline: rgba(137, 180, 250, 0.07);
+  --t-grid: rgba(137, 180, 250, 0.05);
+  --t-glow: rgba(137, 180, 250, 0.3);
+  --t-shadow: rgba(0, 0, 0, 0.55);
+}
+
+/* Semantic aliases. Layout CSS never hardcodes a palette. */
+:root {
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg: var(--t-bg);
+  --bg-deep: var(--t-bg-deep);
+  --surface: var(--t-surface);
+  --surface-2: var(--t-surface-2);
+  --border: var(--t-border-subtle);
+  --border-strong: var(--t-border-strong);
+  --text: var(--t-text);
+  --text-2: var(--t-text-secondary);
+  --text-muted: var(--t-text-muted);
+  --brand: var(--t-brand);
+  --brand-text: var(--t-brand-text);
+  --brand-soft: var(--t-brand-soft);
+  --brand-ink: var(--t-brand-ink);
+  --selection: var(--t-selection);
+  --field-bg: var(--t-field-bg);
+  --field-dim: var(--t-field-dim);
+  --field-mid: var(--t-field-mid);
+  --field-lit: var(--t-field-lit);
+  --field-hover: var(--t-field-hover);
+  --field-crest: var(--t-field-crest);
+  --scanline: var(--t-scanline);
+  --grid: var(--t-grid);
+  --glow: var(--t-glow);
+  --shadow: var(--t-shadow);
+
+  --nav-h: 3.5rem;
+  --wide: 74rem;
+  --measure: 48rem;
+  --radius: 0px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
