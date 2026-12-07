@@ -41,7 +41,9 @@ const loop = [...TECH, ...TECH];
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track" id="techMarquee">
-        {loop.map((item) => <span>{item}</span>)}
+        {loop.map((item, index) => (
+          <span class={index >= TECH.length ? 'is-dup' : ''}>{item}</span>
+        ))}
       </div>
     </div>
   </div>

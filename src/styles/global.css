@@ -786,6 +786,7 @@ html.is-booting .boot {
   position: relative;
   padding: 5.5rem 1.25rem;
   border-top: 1px solid var(--border);
+  scroll-margin-top: calc(var(--nav-h) + 1.25rem);
 }
 
 .section--deep {
@@ -2125,6 +2126,10 @@ body.has-custom-cursor [role="radio"] {
     animation: none;
     width: auto;
     flex-wrap: wrap;
+  }
+
+  .marquee__track .is-dup {
+    display: none;
   }
 
   .boot {
