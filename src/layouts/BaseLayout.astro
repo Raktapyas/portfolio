@@ -5,6 +5,7 @@ import '../styles/global.css';
 import Hud from '../components/Hud.astro';
 import BootScreen from '../components/BootScreen.astro';
 import Scanlines from '../components/Scanlines.astro';
+import CursorStory from '../components/CursorStory.astro';
 import Footer from '../components/Footer.astro';
 
 const base = import.meta.env.BASE_URL;
@@ -46,11 +47,20 @@ const description =
       href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap"
       rel="stylesheet"
     />
+    <noscript>
+      <style>
+        [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <BootScreen />
     <Scanlines />
+    <CursorStory />
     <Hud />
     <main id="main">
       <slot />
@@ -61,11 +71,15 @@ const description =
       import { initBoot } from '../scripts/boot.js';
       import { initUi } from '../scripts/ui.js';
       import { initAscii } from '../scripts/ascii.js';
+      import { initCursorStory } from '../scripts/cursor-story.js';
+      import { initAudio } from '../scripts/audio.js';
 
       initTheme();
       initBoot();
       initUi();
       initAscii();
+      initCursorStory();
+      initAudio();
     </script>
   </body>
 </html>

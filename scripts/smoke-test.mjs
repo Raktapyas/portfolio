@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WORK, SKILLS, STATS, TECH } from '../src/data/site.js';
@@ -84,6 +84,38 @@ const checks = [
   ['lore is attached to at least five levels', (html.match(/data-lore=/g) || []).length >= 5],
   ['sound toggle starts muted', /id="soundToggle"[^>]*aria-pressed="false"/.test(html)],
 ];
+
+const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));
+const anchorTargets = [...new Set([...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]))];
+
+for (const target of anchorTargets) {
+  checks.push([`anchor #${target} resolves`, ids.has(target)]);
+}
+
+const assetRefs = [
+  ...new Set(
+    [...html.matchAll(/(?:src|href)="(\/portfolio\/assets\/[^"]+)"/g)].map((match) => match[1])
+  ),
+];
+
+const missingAssets = [];
+for (const ref of assetRefs) {
+  const relative = ref.replace(/^\/portfolio\//, '');
+  try {
+    await access(path.join(root, 'dist', relative));
+  } catch {
+    missingAssets.push(ref);
+  }
+}
+
+checks.push([
+  `all ${assetRefs.length} base-prefixed asset references exist on disk`,
+  missingAssets.length === 0,
+]);
+checks.push([
+  'no root-absolute asset path skips the base',
+  !/(?:src|href)="\/(?!portfolio\/)/.test(html),
+]);
 
 let failed = 0;
 for (const [label, ok] of checks) {

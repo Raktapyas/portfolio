@@ -1067,6 +1067,14 @@ html.is-booting .boot {
   color: var(--brand-text);
 }
 
+.cartridge.is-hovering {
+  transform:
+    perspective(800px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translateY(-4px);
+}
+
 .cartridge.is-hovering .card__title {
   animation: glitch-text 260ms steps(2) infinite;
 }
@@ -1745,9 +1753,14 @@ html.is-booting .boot {
   height: 18px;
   margin: -9px 0 0 -9px;
   border: 1px solid var(--brand);
+  opacity: 0;
   pointer-events: none;
   mix-blend-mode: screen;
-  transition: width 140ms var(--ease-out), height 140ms var(--ease-out), margin 140ms var(--ease-out), border-color 140ms var(--ease-out);
+  transition: width 140ms var(--ease-out), height 140ms var(--ease-out), margin 140ms var(--ease-out), border-color 140ms var(--ease-out), opacity 160ms var(--ease-out);
+}
+
+.cursor-crosshair.is-visible {
+  opacity: 1;
 }
 
 .cursor-crosshair::before,

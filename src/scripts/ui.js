@@ -139,12 +139,92 @@ function initYear() {
   if (year) year.textContent = String(new Date().getFullYear());
 }
 
+function initCountUp() {
+  const values = document.querySelectorAll('[data-count]');
+  if (values.length === 0) return;
+
+  const settle = (element) => {
+    element.textContent = `${element.dataset.count}${element.dataset.suffix || ''}`;
+  };
+
+  if (reducedMotion.matches || typeof IntersectionObserver === 'undefined') {
+    values.forEach(settle);
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        const element = entry.target;
+        observer.unobserve(element);
+
+        const target = Number(element.dataset.count) || 0;
+        const suffix = element.dataset.suffix || '';
+        const duration = 900;
+        const start = performance.now();
+
+        const tick = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          element.textContent = `${Math.round(target * eased)}${suffix}`;
+
+          if (progress < 1) window.requestAnimationFrame(tick);
+        };
+
+        window.requestAnimationFrame(tick);
+      });
+    },
+    { threshold: 0.5 }
+  );
+
+  values.forEach((element) => observer.observe(element));
+}
+
+function initHudLevel() {
+  const output = document.getElementById('hudLevel');
+  if (!output) return;
+
+  const sections = Array.from(document.querySelectorAll('main section[id]'));
+  if (sections.length === 0) return;
+
+  const levels = {
+    top: '00',
+    about: '01',
+    work: '02',
+    stack: '03',
+    numbers: '04',
+    themes: '05',
+    effects: '06',
+    chronicle: '07',
+    contact: '08',
+    resume: '09',
+  };
+
+  if (typeof IntersectionObserver === 'undefined') return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        output.textContent = `LV ${levels[entry.target.id] || '00'}`;
+      });
+    },
+    { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
+  );
+
+  sections.forEach((section) => observer.observe(section));
+}
+
 export function initUi() {
   initHeader();
   initCopy();
   initReveals();
   initQrCards();
   initYear();
+  initCountUp();
+  initHudLevel();
 
   window.addEventListener('load', () => {
     requestAnimationFrame(() => {
