@@ -79,6 +79,10 @@ const checks = [
   ['dossier summary renders', /Versatile backend &amp; full-stack developer/.test(html)],
   ['footer renders', /System 06|SYSTEM 06/.test(html)],
   ['footer year hook renders', /id="year"/.test(html)],
+  ['cursor story canvas renders', /id="cursorStory"/.test(html)],
+  ['lore readout renders', /id="loreReadout"/.test(html)],
+  ['lore is attached to at least five levels', (html.match(/data-lore=/g) || []).length >= 5],
+  ['sound toggle starts muted', /id="soundToggle"[^>]*aria-pressed="false"/.test(html)],
 ];
 
 let failed = 0;

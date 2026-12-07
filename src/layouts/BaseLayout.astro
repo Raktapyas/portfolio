@@ -5,6 +5,7 @@ import '../styles/global.css';
 import Hud from '../components/Hud.astro';
 import BootScreen from '../components/BootScreen.astro';
 import Scanlines from '../components/Scanlines.astro';
+import Footer from '../components/Footer.astro';
 
 const base = import.meta.env.BASE_URL;
 const favicon = assetUrl(base, 'favicon.svg');
@@ -54,6 +55,7 @@ const description =
     <main id="main">
       <slot />
     </main>
+    <Footer />
     <script>
       import { initTheme } from '../scripts/theme.js';
       import { initBoot } from '../scripts/boot.js';
