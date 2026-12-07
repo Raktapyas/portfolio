@@ -29,6 +29,20 @@ const checks = [
   ],
   ['favicon uses the base path', /\/portfolio\/favicon\.svg/.test(html)],
   ['main landmark renders', /<main[^>]*id="main"/.test(html)],
+  ['about level renders', /id="about"/.test(html)],
+  [
+    'four capability cards render',
+    [
+      'Backend architecture',
+      'Admin consoles',
+      'Runtime &amp; infrastructure',
+      'Data &amp; interfaces',
+    ].every((title) => html.includes(title)),
+  ],
+  ['availability status renders', /Open to work/.test(html)],
+  ['hero preview uses the base path', /\/portfolio\/assets\/hero\.gif/.test(html)],
+  ['copy command renders', /id="copyCommand"/.test(html)],
+  ['hero CTA renders', /View artifacts/.test(html)],
 ];
 
 let failed = 0;

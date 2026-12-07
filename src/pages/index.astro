@@ -1,14 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
 ---
 <BaseLayout>
-  <section class="hero" id="top">
-    <div class="hero-inner">
-      <div>
-        <p class="hero-kicker">BASUDEV DHAKAL · RAKTAPYAS · NEPAL · UTC+5:45</p>
-        <h1>SYSTEM 06<span class="caret" aria-hidden="true"></span></h1>
-        <p class="hero-sub">Boot sequence complete. Portfolio cartridge loading.</p>
-      </div>
-    </div>
-  </section>
+  <Hero />
+  <About />
 </BaseLayout>
