@@ -4,6 +4,14 @@ Full-stack & backend developer · Nepal · NPT (UTC+5:45)
 
 ---
 
+## Contact
+
+- **Email:** [raktapyas@gmail.com](mailto:raktapyas@gmail.com)
+- **WhatsApp:** [wa.me/qr/OVOHQDJ2EGO4O1](https://wa.me/qr/OVOHQDJ2EGO4O1) — the direct number is kept private; this link/QR opens a chat.
+- **Location:** Nepal · NPT (UTC+5:45)
+
+---
+
 ## Skills
 
 | Area | Skill | Level |
