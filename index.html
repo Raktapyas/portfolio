@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basudev Dhakal | Backend and full-stack developer</title>
+<meta name="description" content="Laravel backend and full-stack developer in Kathmandu.">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120a02;--fg:#ffb000;--hi:#ffe3a1;--dim:#b07a14;--hot:#ff4d2e}
+[data-theme=green]{--bg:#021006;--fg:#33ff66;--hi:#d5ffe0;--dim:#1f9e45;--hot:#ffd23f}
+[data-theme=ice]{--bg:#040b18;--fg:#5ad1ff;--hi:#e0f6ff;--dim:#3383ad;--hot:#ff5fa2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:radial-gradient(ellipse at center,transparent 40%,#000 130%),var(--bg);background-attachment:fixed;color:var(--fg);font:15px/1.65 'IBM Plex Mono',monospace;text-shadow:0 0 6px color-mix(in srgb,var(--fg) 55%,transparent);padding:56px 20px 150px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.28) 2px 4px);z-index:9}
+.c{position:fixed;width:clamp(36px,9vw,110px);aspect-ratio:1;background:var(--fg);-webkit-mask:url(assets/corner.png) center/contain no-repeat;mask:url(assets/corner.png) center/contain no-repeat;pointer-events:none;z-index:8}
+.tl{top:8px;left:8px}.tr{top:8px;right:8px;transform:scaleX(-1)}.bl{bottom:8px;left:8px;transform:scaleY(-1)}.br{bottom:8px;right:8px;transform:scale(-1)}
+main{max-width:780px;margin:auto}
+h1,h2{font-family:VT323,monospace;font-weight:400;color:var(--hi)}
+h1{font-size:clamp(56px,14vw,128px);line-height:.85;margin:32px 0 16px;text-shadow:3px 0 var(--hot),0 0 18px var(--fg)}
+h2{font-size:30px;margin:56px 0 12px;border-bottom:2px dashed var(--dim)}
+h2::before{content:"basudev@ktm:~$ ";color:var(--dim)}
+h3{color:var(--hi);font-size:16px;margin-top:14px}
+a{color:var(--hi);text-underline-offset:4px}
+a:hover,a:focus-visible,button:hover,button:focus-visible{background:var(--fg);color:var(--bg);text-shadow:none;outline:0}
+ul{padding-left:20px}li{margin:6px 0}li::marker{content:"> ";color:var(--dim)}
+dl div{display:grid;grid-template-columns:110px 1fr;gap:12px;margin:8px 0}dt{color:var(--hot)}
+.ls a{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:5px 4px;text-decoration:none;border-bottom:1px dotted var(--dim)}
+.qr{display:inline-block;margin-top:16px;text-align:center}
+.qr img{display:block;width:180px;background:#fff;padding:10px;border:3px solid var(--fg);margin-bottom:6px}
+#boot{min-height:8.5em;color:var(--dim)}
+#bar{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:2px solid var(--fg);padding:8px 16px;z-index:7}
+#bar>*{max-width:780px;margin:auto}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;background:none;color:var(--fg);border:1px solid var(--dim);padding:0 8px;cursor:pointer}
+form{display:flex;gap:8px;margin-top:6px}
+input{flex:1;min-width:0;font:inherit;background:none;border:0;border-bottom:1px solid var(--dim);color:var(--hi);caret-color:var(--hot)}
+#out{color:var(--hi);min-height:1.6em}
+@media(max-width:560px){.ls a,dl div{grid-template-columns:1fr;gap:0}h2::before{content:"$ "}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+<main>
+<pre id="boot" aria-hidden="true"></pre>
+<h1>BASUDEV<br>DHAKAL</h1>
+<p>Backend and full-stack developer. 6 years building fast web applications in the Laravel ecosystem. Kathmandu, Nepal.</p>
+
+<section id="about"><h2>cat about.txt</h2>
+<p>I work with Laravel Core, Breeze authentication and Filament admin panels, run everything in Docker and Laravel Sail on Linux, and build interfaces with Vue.js and Tailwind CSS on top of MySQL and PostgreSQL.</p></section>
+
+<section id="skills"><h2>ls skills/</h2><dl>
+<div><dt>backend</dt><dd>Laravel Core (DI, service providers, middleware, request lifecycle, Eloquent), Breeze, multi-guard auth, Sanctum, Filament</dd></div>
+<div><dt>database</dt><dd>MySQL, PostgreSQL: schema design, indexing, query optimization, migrations</dd></div>
+<div><dt>devops</dt><dd>Linux, Bash, Docker, Laravel Sail, Git, GitHub</dd></div>
+<div><dt>frontend</dt><dd>Vue.js, Tailwind CSS, JavaScript (ES6+)</dd></div>
+<div><dt>editors</dt><dd>LazyVim, VS Code</dd></div>
+</dl></section>
+
+<section id="experience"><h2>git log --experience</h2>
+<h3>Full-Stack / Backend Developer, Megasoft Private Limited</h3>
+<p>Thapagaun, Kathmandu. 2020 to present.</p>
+<ul>
+<li>Architected and optimized scalable web applications and enterprise platforms on Laravel Core.</li>
+<li>Built lightweight user verification flows with Laravel Breeze.</li>
+<li>Deployed secure Filament back-office consoles with custom metrics and CRUD filters.</li>
+<li>Unified team development environments with Docker and Laravel Sail.</li>
+<li>Administered MySQL and PostgreSQL, fixing slow queries and isolating schemas.</li>
+<li>Integrated Vue.js and Tailwind CSS interfaces.</li>
+</ul></section>
+
+<section id="projects"><h2>ls -l projects/</h2><div class="ls" id="list"></div></section>
+
+<section id="education"><h2>cat education.log</h2>
+<h3>Triton International College</h3><p>Higher Secondary Education (+2), 2012 to 2014</p>
+<h3>Greatwall International School</h3><p>School Leaving Certificate, 2010 to 2012</p>
+<h3>Languages</h3><p>Nepali (native), English (fluent), Hindi (conversational)</p></section>
+
+<section id="contact"><h2>./contact.sh</h2>
+<p>Email <a href="mailto:raktapyas@gmail.com">raktapyas@gmail.com</a><br>
+Phone <a href="tel:+9779849330437">+977 9849330437</a></p>
+<a class="qr" href="https://wa.me/qr/OVOHQDJ2EGO4O1"><img src="assets/whatsapp-qr.png" alt="WhatsApp QR code">Chat on WhatsApp</a>
+<span class="qr"><img src="assets/discord-qr.png" alt="Discord QR code">Add me on Discord</span>
+</section>
+</main>
+
+<div id="bar">
+<div id="out" role="status">Type "help" or tap a command.</div>
+<nav></nav>
+<form><label for="cmd">$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"></form>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const projects=[['Himalaydoo','himalaydoo.com',''],['Karnali Mart','karnalimart.com','Organic e-commerce'],['Maya Sherpa','mayasherpa.com','Personal and media hub'],['Nitin Chand','nitinchand.com',''],['Prime Jagga','primejagga.com','Real estate portal'],['Shrijana Medical','shrijanamedical.com','Healthcare and diagnostics'],['Swade Adda','swadeadda.com','Food delivery'],['Swan Disability Service','swandisabilityservice.com.au','Service provider portal'],['Sasa Travels','sasatravels.com','Travel booking'],['Yogikmela','yogikmala.com','']];
+$('#list').innerHTML=projects.map(([n,u,d])=>`<a href="https://${u}" target="_blank" rel="noopener"><span>${n}</span><span>${d||u}</span></a>`).join('');
+
+const pages=['about','skills','experience','projects','education','contact'];
+const themes=['amber','green','ice'];
+let t=0;
+try{t=Math.max(0,themes.indexOf(localStorage.getItem('theme')))}catch(e){}
+const paint=()=>document.documentElement.dataset.theme=themes[t];
+paint();
+
+function run(raw){
+  const c=raw.trim().toLowerCase(),out=$('#out');
+  if(!c)return;
+  if(pages.includes(c)){$('#'+c).scrollIntoView();out.textContent='opened '+c}
+  else if(c==='help')out.textContent=pages.join(', ')+', theme, clear';
+  else if(c==='theme'){t=(t+1)%3;paint();try{localStorage.setItem('theme',themes[t])}catch(e){}out.textContent='theme: '+themes[t]}
+  else if(c==='clear'){scrollTo(0,0);out.textContent=''}
+  else if(c.startsWith('sudo'))out.textContent='Nice try. This incident will be reported.';
+  else out.textContent=c+': command not found. Type "help".';
+}
+[...pages,'theme'].forEach(p=>{const b=document.createElement('button');b.textContent=p;b.onclick=()=>run(p);$('nav').append(b)});
+$('form').onsubmit=e=>{e.preventDefault();run($('#cmd').value);$('#cmd').value=''};
+
+const text='BIOS v6.0 ... OK\nloading laravel core ........ OK\nmounting mysql, postgresql .. OK\nstarting docker containers .. OK\naccess granted. welcome.';
+const boot=$('#boot');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)boot.textContent=text;
+else{let i=0;const id=setInterval(()=>{boot.textContent=text.slice(0,i+=3);if(i>=text.length)clearInterval(id)},30)}
+</script>
+</body>
+</html>
